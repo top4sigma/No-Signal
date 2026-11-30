@@ -1,5 +1,4 @@
 extends Repeater
-
 class_name Sensor
 
 #When the mouse goes over or leaves the sensor
@@ -10,13 +9,13 @@ signal hoverStateChanged
 func _ready() -> void:
 	super._ready()
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
 func rayStartedColliding(ray:Laser):
 	super.rayStartedColliding(ray)
-	
+
 func _on_mouse_area_mouse_entered() -> void:
 	super._on_mouse_area_mouse_entered()
 	hoverStateChanged.emit()
@@ -28,11 +27,13 @@ func _on_mouse_area_mouse_exited() -> void:
 func getStatus():
 	return lasersIn.size() > 0
 
-#disable unnecicary inherited funcitons
+# disable unnecessary inherited funcitons
 func updateLasers():
 	pass
+
 func createRepeater(targetNodes:Array[Node2D]):
 	pass
+
 func delete():
 	queue_free()
 

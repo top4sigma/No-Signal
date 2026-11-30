@@ -1,5 +1,4 @@
 extends LaserEmiter
-
 class_name Repeater
 
 signal destroy
@@ -35,7 +34,6 @@ func _ready() -> void:
 		if get_parent() is LaserLevel:
 			level = get_parent()
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -47,16 +45,20 @@ func createRepeater(targetNodes:Array[Node2D]):
 		laserChanel = lasersIn[0].laserChanel
 	for i in targetNodes:
 		addTarget(i)
+	
 	updateLasers()
+
 func updateLasers():
 	if lasersIn.size() > 0 or powerSource:
 		if !powerSource:
 			if lasersIn[0]:
 				laserChanel = lasersIn[0].laserChanel
+		
 		for i in targetRays:
 			if i:
 				i.laserChanel = laserChanel
 				i.enable()
+		
 		for i in rays:
 			if i:
 				i.laserChanel = laserChanel
@@ -73,10 +75,12 @@ func rayStoppedColliding(ray:Laser):
 	if lasersIn.find(ray) != -1:
 		lasersIn.remove_at(lasersIn.find(ray))
 		lasersInChanged.emit()
+
 func rayStartedColliding(ray:Laser):
 	if lasersIn.find(ray) == -1:
 		lasersIn.append(ray)
 		lasersInChanged.emit()
+
 func _on_mouse_area_mouse_entered() -> void:
 	mouseOver = true
 	updateOutline()
@@ -91,10 +95,13 @@ func delete():
 	for i in targetRays:
 		if i:
 			i.remove()
+	
 	for i in rays:
 		if i:
 			i.remove()
+	
 	queue_free()
+
 func select():
 	selected = true
 	updateOutline()

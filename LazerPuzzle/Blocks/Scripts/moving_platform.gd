@@ -14,8 +14,7 @@ var topPos = false
 @onready var platform: AnimatableBody2D = $Platform
 
 @export_group("Other")
-#set the default texture as the sprite that dosent block the laser
-@export var blocksLaserSprite:CompressedTexture2D
+@export var blocksLaserSprite:CompressedTexture2D        # set the default texture as the sprite that dosent block the laser
 
 signal move(moveVec:Vector2)
 
@@ -48,5 +47,6 @@ func _physics_process(delta: float) -> void:
 			move.emit(platform.position - originalPos)
 func activate():
 	topPos = true
+
 func deactivate():
 	topPos = false

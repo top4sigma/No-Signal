@@ -1,6 +1,6 @@
 extends Node2D
-
 class_name RepeaterPlacer
+
 @export_group("Laser Puzzles")
 #How many repeaters the player has
 @export var maxRepeaters:int = 0
@@ -26,13 +26,13 @@ const REPEATER = preload("uid://cwetnd7s2bgnt")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#makes sure that the player is set even if the level creator didn't set it manualy
+	# makes sure that the player is set even if the level creator didn't set it manualy
 	if not player:
 		for i in get_parent().get_children():
 			if i is Player:
 				player = i
 	
-	#Makes sure that level is set even if the level creator didnt set it manualy
+	# Makes sure that level is set even if the level creator didnt set it manualy
 	if level:
 		if level.repeaterPlacer:
 			level.repeaterPlacer = self
@@ -81,8 +81,8 @@ func targetPressed(target:Node2D):
 		target.select()
 
 
-#places a repeater at the mouses position and resets the selected targets
-#ps- if the repeater emits its own laser without being powered
+# places a repeater at the mouses position and resets the selected targets
+# ps- if the repeater emits its own laser without being powered
 func placeRepeater(targets,ps:bool = false):
 	var newRepeater:= REPEATER.instantiate()
 	newRepeater.position = outlineNode.global_position
@@ -95,6 +95,7 @@ func placeRepeater(targets,ps:bool = false):
 	get_parent().add_child(newRepeater)
 	newRepeater.createRepeater(repeaterTargets)
 	repeaterTargets.clear()
+	
 	for i in level.get_children():
 		if i.is_in_group("LaserTarget"):
 			i.deselect()
