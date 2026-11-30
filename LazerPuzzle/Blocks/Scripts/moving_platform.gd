@@ -1,4 +1,6 @@
 extends LaserActivatable
+
+class_name MovingPlatform
 @export_group("Moving Settings")
 @export var targetPos:Vector2 = Vector2.ZERO
 @export var moveFrames: int = 60
@@ -15,8 +17,7 @@ var topPos = false
 #set the default texture as the sprite that dosent block the laser
 @export var blocksLaserSprite:CompressedTexture2D
 
-@export_group("Nodes")
-@export var textureRect:TextureRect
+signal move(moveVec:Vector2)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,11 +35,17 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if topPos:
-		platform.position.x = move_toward(platform.position.x,targetPos.x,moveVector.x)
-		platform.position.y = move_toward(platform.position.y,targetPos.y,moveVector.y)
+		if platform.position != targetPos:
+			var originalPos = platform.position
+			platform.position.x = move_toward(platform.position.x,targetPos.x,moveVector.x)
+			platform.position.y = move_toward(platform.position.y,targetPos.y,moveVector.y)
+			move.emit(platform.position - originalPos)
 	else:
-		platform.position.x = move_toward(platform.position.x,0,moveVector.x)
-		platform.position.y = move_toward(platform.position.y,0,moveVector.y)
+		if platform.position != Vector2.ZERO:
+			var originalPos = platform.position
+			platform.position.x = move_toward(platform.position.x,0,moveVector.x)
+			platform.position.y = move_toward(platform.position.y,0,moveVector.y)
+			move.emit(platform.position - originalPos)
 func activate():
 	topPos = true
 func deactivate():

@@ -21,7 +21,7 @@ func addTarget(target):
 	var newRay = LASER.instantiate()
 	newRay.laserChanel = laserChanel
 	newRay.position = rayOffset
-	if target is Node2D:
+	if is_instance_valid(target) and target is Node2D:
 		newRay.target = target
 		targets.append(target)
 		targetRays.append(newRay)
@@ -38,4 +38,3 @@ func addTarget(target):
 	else:
 		add_child(newRay)
 	LaserInfo.allLasers.append(newRay)
-	

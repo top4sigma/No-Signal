@@ -2,10 +2,13 @@ extends Repeater
 
 class_name Sensor
 
+#When the mouse goes over or leaves the sensor
+signal hoverStateChanged
 
+@export var textureParent:Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	super._ready()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,10 +19,12 @@ func rayStartedColliding(ray:Laser):
 	
 func _on_mouse_area_mouse_entered() -> void:
 	super._on_mouse_area_mouse_entered()
+	hoverStateChanged.emit()
 
 
 func _on_mouse_area_mouse_exited() -> void:
 	super._on_mouse_area_mouse_exited()
+	hoverStateChanged.emit()
 func getStatus():
 	return lasersIn.size() > 0
 
@@ -30,3 +35,12 @@ func createRepeater(targetNodes:Array[Node2D]):
 	pass
 func delete():
 	queue_free()
+
+func scaleUp():
+	for i in selectedLerpFrames:
+		textureParent.scale = Vector2(lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)),lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)))
+		await get_tree().process_frame
+func scaleDown():
+	for i in selectedLerpFrames:
+		textureParent.scale = Vector2(lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)),lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)))
+		await get_tree().process_frame

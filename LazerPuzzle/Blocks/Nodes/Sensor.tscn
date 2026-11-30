@@ -3,22 +3,111 @@
 [ext_resource type="Script" uid="uid://dboaae3vj8sk" path="res://LazerPuzzle/Blocks/Scripts/sensor.gd" id="1_mgngr"]
 [ext_resource type="Texture2D" uid="uid://u6yawfxo3whn" path="res://LazerPuzzle/Blocks/Sprites/Reciever.png" id="2_0dnfe"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dnfe"]
-size = Vector2(10, 36)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mgngr"]
 size = Vector2(20, 55)
 
-[node name="Sensor" type="Node2D" unique_id=894706350 node_paths=PackedStringArray("texture") groups=["LaserTarget"]]
+[sub_resource type="Shader" id="Shader_0dnfe"]
+code = "shader_type canvas_item;
+
+uniform bool enabled = false;
+uniform vec4 color : source_color = vec4(1.0);
+uniform float width : hint_range(0, 10) = 2.0;
+uniform int pattern : hint_range(0, 2) = 1; // diamond, circle, square
+uniform bool inside = false;
+uniform bool add_margins = true; // only useful when inside is false
+uniform vec2 number_of_images = vec2(1.0); // number of horizontal and vertical images in the sprite sheet
+
+varying flat vec4 modulate;
+
+void vertex() {
+	if (enabled)
+	{
+		modulate = COLOR;
+		
+		if (add_margins) {
+			if ((UV.x <= 0.0 || UV.x >= 1.0) && (UV.y <= 0.0 || UV.y >= 1.0)) {
+				VERTEX += (UV * 2.0 - 1.0) * width;
+			} else {
+				VERTEX += sign(VERTEX) * width; // replace sign(VERTEX) by (sign(VERTEX) * 2.0 - 1.0) if your AnimatedSprite2D isn't Centered
+			}
+		}
+	}
+}
+
+bool hasContraryNeighbour(vec2 uv, vec2 texture_pixel_size, vec2 image_top_left, vec2 image_bottom_right, sampler2D texture) {
+	if (enabled)
+	{
+		for (float i = -ceil(width); i <= ceil(width); i++) {
+			float x = abs(i) > width ? width * sign(i) : i;
+			float offset;
+			
+			if (pattern == 0) {
+				offset = width - abs(x);
+			} else if (pattern == 1) {
+				offset = floor(sqrt(pow(width + 0.5, 2) - x * x));
+			} else if (pattern == 2) {
+				offset = width;
+			}
+			
+			for (float j = -ceil(offset); j <= ceil(offset); j++) {
+				float y = abs(j) > offset ? offset * sign(j) : j;
+				vec2 xy = uv + texture_pixel_size * vec2(x, y);
+				
+				if ((xy != clamp(xy, image_top_left, image_bottom_right) || texture(texture, xy).a <= 0.0) == inside) {
+					return true;
+				}
+			}
+		}
+	}
+	
+	return false;
+}
+
+void fragment() {
+	if (enabled)
+	{
+		vec2 uv = UV;
+		vec2 image_top_left = floor(uv * number_of_images) / number_of_images;
+		vec2 image_bottom_right = image_top_left + vec2(1.0) / number_of_images;
+		
+		if (add_margins) {
+			vec2 texture_pixel_size = vec2(1.0) / (vec2(1.0) / TEXTURE_PIXEL_SIZE + vec2(width * 2.0) * number_of_images);
+			
+			uv = (uv - texture_pixel_size * width - image_top_left) * TEXTURE_PIXEL_SIZE / texture_pixel_size + image_top_left;
+			
+			if (uv != clamp(uv, image_top_left, image_bottom_right)) {
+				COLOR.a = 0.0;
+			} else {
+				COLOR = texture(TEXTURE, uv) * modulate;
+			}
+		} else {
+			COLOR = texture(TEXTURE, uv) * modulate;
+		}
+		
+		if ((COLOR.a > 0.0) == inside && hasContraryNeighbour(uv, TEXTURE_PIXEL_SIZE, image_top_left, image_bottom_right, TEXTURE)) {
+			COLOR.rgb = inside ? mix(COLOR.rgb, color.rgb * modulate.rgb, color.a * modulate.a) : color.rgb * modulate.rgb;
+			COLOR.a += (1.0 - COLOR.a) * color.a * modulate.a;
+		}
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hqxv4"]
+shader = SubResource("Shader_0dnfe")
+shader_parameter/enabled = false
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 4.00000019
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dnfe"]
+size = Vector2(10, 36)
+
+[node name="Sensor" type="Node2D" unique_id=894706350 node_paths=PackedStringArray("textureParent", "texture") groups=["LaserTarget"]]
 script = ExtResource("1_mgngr")
-texture = NodePath("Control")
-
-[node name="RayCollisionArea" type="Area2D" parent="." unique_id=439258418]
-collision_layer = 512
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RayCollisionArea" unique_id=2089379586]
-rotation = -0.0027815255
-shape = SubResource("RectangleShape2D_0dnfe")
+textureParent = NodePath("Control")
+texture = NodePath("Control/Sprite2D")
 
 [node name="MouseArea" type="Area2D" parent="." unique_id=701994212]
 collision_layer = 2
@@ -36,6 +125,7 @@ offset_bottom = 40.0
 mouse_filter = 1
 
 [node name="Sprite2D" type="TextureRect" parent="Control" unique_id=1477218956]
+material = SubResource("ShaderMaterial_hqxv4")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -49,6 +139,15 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0dnfe")
+
+[node name="Spacer(YesYouNeedTs)" type="Node2D" parent="." unique_id=1837328734]
+
+[node name="RayCollisionArea" type="Area2D" parent="Spacer(YesYouNeedTs)" unique_id=439258418]
+collision_layer = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spacer(YesYouNeedTs)/RayCollisionArea" unique_id=2089379586]
+rotation = -0.0027815255
+shape = SubResource("RectangleShape2D_0dnfe")
 
 [connection signal="mouse_entered" from="MouseArea" to="." method="_on_mouse_area_mouse_entered"]
 [connection signal="mouse_exited" from="MouseArea" to="." method="_on_mouse_area_mouse_exited"]

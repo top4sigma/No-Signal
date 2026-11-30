@@ -5,10 +5,19 @@ class_name LaserActivatable
 var active = false
 @export var sensors:Array[Sensor]
 @export var flipActivation:bool
+@export_group("Nodes")
+@export var textureRect:Node
+
+const OUTLINE = preload("uid://g8sxavjnyinm")
+
 func _ready() -> void:
 	updateState()
-	for i in sensors:
+	if textureRect:
+		textureRect.material = ShaderMaterial.new()
+		textureRect.material.shader = OUTLINE.duplicate()
+	for i:Sensor in sensors:
 		i.lasersInChanged.connect(updateState)
+		i.hoverStateChanged.connect(updateHighlight)
 
 func _process(delta: float) -> void:
 	pass
@@ -35,3 +44,12 @@ func activate():
 	pass
 func deactivate():
 	pass
+func updateHighlight():
+	if textureRect:
+		var highlight = false
+		for i in sensors:
+			if i.mouseOver:
+				textureRect.material.set_shader_parameter("enabled",true)
+				highlight = true
+		if not highlight:
+			textureRect.material.set_shader_parameter("enabled",false)

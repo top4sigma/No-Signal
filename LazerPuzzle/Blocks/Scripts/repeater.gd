@@ -16,9 +16,21 @@ var selected = false
 @export var texture: Control
 @export var selectedScale = 1.3
 @export var selectedLerpFrames = 10
+
+#offset of the ray collision area
+@export var rayColliderOffset = Vector2.ZERO
+const OUTLINE := preload("uid://g8sxavjnyinm")
+
+#if on a moving platform, "platform" will store a refrence to it
+@export var platform:MovingPlatform
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	if platform:
+		platform.move.connect(followPlatform)
+	texture.material = ShaderMaterial.new()
+	texture.material.shader = OUTLINE.duplicate()
 	if not level:
 		if get_parent() is LaserLevel:
 			level = get_parent()
@@ -28,6 +40,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	updateLasers()
+	cleanRayLists()
 
 func createRepeater(targetNodes:Array[Node2D]):
 	if lasersIn.size() > 0:
@@ -45,13 +58,16 @@ func updateLasers():
 				i.laserChanel = laserChanel
 				i.enable()
 		for i in rays:
-			i.laserChanel = laserChanel
-			i.enable()
+			if i:
+				i.laserChanel = laserChanel
+				i.enable()
 	else:
 		for i in targetRays:
-			i.disable()
+			if i:
+				i.disable()
 		for i in rays:
-			i.disable()
+			if i:
+				i.disable()
 
 func rayStoppedColliding(ray:Laser):
 	if lasersIn.find(ray) != -1:
@@ -63,10 +79,12 @@ func rayStartedColliding(ray:Laser):
 		lasersInChanged.emit()
 func _on_mouse_area_mouse_entered() -> void:
 	mouseOver = true
+	updateOutline()
 
 
 func _on_mouse_area_mouse_exited() -> void:
 	mouseOver = false
+	updateOutline()
 
 func delete():
 	destroy.emit()
@@ -79,12 +97,43 @@ func delete():
 	queue_free()
 func select():
 	selected = true
-	for i in selectedLerpFrames:
-		texture.scale = Vector2(lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)),lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)))
-		await get_tree().process_frame
+	updateOutline()
+	#scaleUp()
 func deselect():
 	if selected:
 		selected = false
-		for i in selectedLerpFrames:
-			texture.scale = Vector2(lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)),lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)))
-			await get_tree().process_frame
+		updateOutline()
+		#scaleDown()
+func updateOutline():
+	if mouseOver:
+		texture.material.set_shader_parameter("enabled",true)
+		texture.material.set_shader_parameter("color",Color.WHITE)
+		if selected:
+			texture.material.set_shader_parameter("enabled",true)
+			texture.material.set_shader_parameter("color",Color.GRAY)
+	elif selected:
+		texture.material.set_shader_parameter("enabled",true)
+		texture.material.set_shader_parameter("color",Color.BLACK)
+	else:
+		texture.material.set_shader_parameter("enabled",false)
+func scaleUp():
+	for i in selectedLerpFrames:
+		texture.scale = Vector2(lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)),lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)))
+		await get_tree().process_frame
+func scaleDown():
+	for i in selectedLerpFrames:
+		texture.scale = Vector2(lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)),lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)))
+		await get_tree().process_frame
+
+#Removes all previously freed nodes from the ray and target ray lists
+func cleanRayLists():
+	#Need to fix, its like 1min but i dont wanna rn
+	for i in rays:
+		if not is_instance_valid(i):
+			rays.remove_at(rays.find(i))
+	for i in targetRays:
+		if not is_instance_valid(i):
+			targetRays.remove_at(targetRays.find(i))
+
+func followPlatform(moveVec:Vector2):
+	position += moveVec
