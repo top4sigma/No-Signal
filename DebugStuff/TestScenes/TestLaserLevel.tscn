@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_ef58x"]
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="2_44wbr"]
 [ext_resource type="PackedScene" uid="uid://kmdcjg35plpg" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.tscn" id="2_dp3lu"]
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="2_h3y7x"]
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="3_ef58x"]
 [ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="4_44wbr"]
 [ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="7_evp7f"]
@@ -11,6 +12,10 @@
 
 [node name="TestLaserLevel" type="Node2D" unique_id=1910349549]
 script = ExtResource("1_ef58x")
+
+[node name="IdkWtfIWasDoing" parent="." unique_id=710249352 instance=ExtResource("2_h3y7x")]
+modulate = Color(0.66109896, 0.66109896, 0.6610989, 1)
+pivot_offset = Vector2(1675, 228)
 
 [node name="RepeaterPlacer" parent="." unique_id=723514083 node_paths=PackedStringArray("player") instance=ExtResource("2_dp3lu")]
 player = NodePath("../CharacterController")

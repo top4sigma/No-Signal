@@ -30,18 +30,22 @@ func updateLaser():
 
 func updateLaserRotation():
 	if target:
-		rotation = global_position.angle_to_point(target.global_position)
-
+		if target.rayColliderOffset:
+			var mult = Vector2(cos(target.texture.rotation),sin(target.texture.rotation))
+			var off = target.rayColliderOffset
+			var finalOff = Vector2(off.x * mult.x - off.y * mult.y,off.x * mult.y + off.y * mult.x)
+			$targetVis.global_position = target.global_position + finalOff
+			global_rotation = global_position.angle_to_point(target.global_position + finalOff)
+		else:
+			global_rotation = global_position.angle_to_point(target.global_position)
 func updateTargetPowerdness():
 	if ray:
 		if ray.is_colliding():
-			if ray.get_collider().get_parent() != objColliding:
+			if ray.get_collider().get_parent().get_parent() != objColliding:
 				if objColliding:
 					if objColliding.is_in_group("LaserTarget"):
 						objColliding.rayStoppedColliding(self)
-
-				objColliding = ray.get_collider().get_parent()
-
+				objColliding = ray.get_collider().get_parent().get_parent()
 				if target:
 					if objColliding == target:
 						objColliding.rayStartedColliding(self)
@@ -49,7 +53,7 @@ func updateTargetPowerdness():
 					if objColliding.is_in_group("LaserTarget"):
 						objColliding.rayStartedColliding(self)
 			elif !objColliding:
-				objColliding = ray.get_collider().get_parent()
+				objColliding = ray.get_collider().get_parent().get_parent()
 		else:
 			if objColliding:
 				if objColliding.is_in_group("LaserTarget"):

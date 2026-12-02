@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dhyqgvnw0nq77" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.gd" id="1_w536r"]
 [ext_resource type="Texture2D" uid="uid://07wl6heu0shv" path="res://LazerPuzzle/Blocks/Sprites/Repeater.png" id="2_qhr66"]
+[ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="3_w776x"]
 
-[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent")]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w776x"]
+blend_mode = 1
+
+[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent", "raycastParent", "placeRangeVisual")]
 script = ExtResource("1_w536r")
 outlineNode = NodePath("MouseFollowParent/RepeaterOutline")
 mouseFollowParent = NodePath("MouseFollowParent")
+raycastParent = NodePath("MouseFollowParent/Raycasts")
+placeRangeVisual = NodePath("RepeaterPlaceRangeVisual")
+repeaterOffset = Vector2(-20.5, -10.5)
+bottomPos = Vector2(-20.5, -52)
 
 [node name="MouseFollowParent" type="Control" parent="." unique_id=888171758]
 layout_mode = 3
@@ -18,7 +26,61 @@ offset_bottom = 40.0
 modulate = Color(1, 1, 1, 0.78431374)
 layout_mode = 0
 offset_left = -20.5
-offset_top = -10.5
+offset_top = -52.0
 offset_right = 20.5
-offset_bottom = 41.5
+pivot_offset = Vector2(20.5, 52)
 texture = ExtResource("2_qhr66")
+
+[node name="Raycasts" type="Node2D" parent="MouseFollowParent" unique_id=1766287480]
+
+[node name="RayCast2D" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=206773174]
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D2" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=1333777351]
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D3" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=967306244]
+rotation = 1.5707964
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D4" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=2052810227]
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D5" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=919145887]
+rotation = 3.1415925
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D6" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=659786837]
+rotation = -2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D7" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=223286906]
+rotation = -1.5707964
+target_position = Vector2(0, 40)
+
+[node name="RayCast2D8" type="RayCast2D" parent="MouseFollowParent/Raycasts" unique_id=691061465]
+rotation = -0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 40)
+
+[node name="RepeaterPlaceRangeVisual" type="TextureRect" parent="." unique_id=970519191]
+modulate = Color(18.892157, 18.892157, 18.892157, 0.09803922)
+z_index = 1
+material = SubResource("CanvasItemMaterial_w776x")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_w776x")
