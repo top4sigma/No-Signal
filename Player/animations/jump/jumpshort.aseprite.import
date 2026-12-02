@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dgcapo3qrlf0i"
+path="res://.godot/imported/jumpshort.aseprite-2ff55bf75e2e3da99b8d8082cf63b350.res"
+
+[deps]
+
+source_file="res://Player/animations/jump/jumpshort.aseprite"
+dest_files=["res://.godot/imported/jumpshort.aseprite-2ff55bf75e2e3da99b8d8082cf63b350.res"]
+
+[params]
+

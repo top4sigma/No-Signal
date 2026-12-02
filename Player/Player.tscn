@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c61iq7qhm24w2" path="res://Player/Player.gd" id="1_q3lat"]
 [ext_resource type="SpriteFrames" uid="uid://bno0ybel7awgc" path="res://Player/animations/idle/idle.res" id="2_q3lat"]
 [ext_resource type="SpriteFrames" uid="uid://7nyelkxc02g" path="res://Player/animations/walk/walk.res" id="3_tok1r"]
+[ext_resource type="SpriteFrames" uid="uid://ctmqs5afahpr7" path="res://Player/animations/jump/jump.res" id="4_ddoul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edg1g"]
 size = Vector2(64, 136)
@@ -15,7 +16,7 @@ collision_layer = 2
 script = ExtResource("1_q3lat")
 generalArea = NodePath("GeneralArea")
 interactText = NodePath("Control/InteractText")
-maxSpeed = 270.0
+maxSpeed = 220.0
 groundAccel = 60.0
 airAccel = 20.0
 minJump = 350.0
@@ -24,6 +25,7 @@ holdGravityMult = 0.01
 releaseVelocityCut = 0.6
 idleAnimation = ExtResource("2_q3lat")
 walkAnimation = ExtResource("3_tok1r")
+jumpAnimation = ExtResource("4_ddoul")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368424839]
 position = Vector2(0, -36)
@@ -53,7 +55,7 @@ horizontal_alignment = 1
 position = Vector2(0, -63)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_q3lat")
-frame_progress = 0.19235384
+frame_progress = 0.6301624
 
 [connection signal="area_entered" from="GeneralArea" to="." method="genAreaEntered_Area"]
 [connection signal="area_exited" from="GeneralArea" to="." method="genAreaExited_Area"]

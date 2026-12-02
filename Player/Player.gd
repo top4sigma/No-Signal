@@ -41,13 +41,14 @@ var holdingJump: bool = false       # true right after you jump if you can still
 var currentJumpHold: float = 0.0    # seconds you have been holding a jump for
 var lastJumpInput: float = -1.0     # seconds since your last jump input, -1 means there is no active buffer
 var walking: bool = false           # if the player is walking side to side
-
+var jumping: bool = false
 
 # 	------------------------------ Animation ------------------------------
 @export_group("animations")
 @onready var animatedSprite: AnimatedSprite2D = $AnimatedSprite2D
 @export var idleAnimation: SpriteFrames      # animation for player idle state
 @export var walkAnimation: SpriteFrames      # animation for player walking state
+@export var jumpAnimation: SpriteFrames      # animation for beginning half of player jumping
 var facing: float = 1.0
 
 func _ready() -> void:
@@ -89,8 +90,10 @@ func handleJumpLogic(delta: float):
 		if is_on_floor():
 			jump()
 			holdingJump = true
+			jumping = true
 			currentJumpHold = 0.0
 		elif holdingJump:
+			jumping = true
 			currentJumpHold += delta
 			if currentJumpHold > maxHeightHold:
 				holdingJump = false
@@ -107,6 +110,8 @@ func handleJumpLogic(delta: float):
 			if is_on_floor():
 				jump()
 				lastJumpInput = -1.0
+		if is_on_floor():
+			jumping = false
 
 
 func handleMovement(direction: float, delta: float) -> void:
@@ -212,9 +217,15 @@ func handleSquashStretch():
 		
 func handleAnimations() -> void:
 	var desired: SpriteFrames = walkAnimation if walking else idleAnimation
+	if jumping:
+		desired = jumpAnimation
+
 	if desired == null:
 		push_warning("handleAnimations: animation resource is null! walking=%s" % walking)
 		return
+
+	if jumping:
+		desired.set_animation_loop("jump", false)
 
 	if animatedSprite.sprite_frames != desired:
 		animatedSprite.sprite_frames = desired
@@ -223,7 +234,12 @@ func handleAnimations() -> void:
 			animatedSprite.play(names[0])
 		else:
 			push_warning("handleAnimations: SpriteFrames has NO animations!")
+	elif not animatedSprite.is_playing() and not animatedSprite.frame and false:
+		pass
 	elif not animatedSprite.is_playing():
-		animatedSprite.play()
+		var current: StringName = animatedSprite.animation
+		if animatedSprite.frame < animatedSprite.sprite_frames.get_frame_count(current) - 1 \
+				or animatedSprite.sprite_frames.get_animation_loop(current):
+			animatedSprite.play()
 
 	animatedSprite.flip_h = facing < 0
