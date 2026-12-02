@@ -1,23 +1,6 @@
 extends CharacterBody2D
-
 class_name Player
 
-@export_group("Movement")
-@export var maxSpeed: float                  # Fraction of the distance to target speed covered per second while moving on the ground
-@export var groundAccel: float               # Fraction of the distance to target speed covered per second while moving in air
-@export var airAccel: float
-
-
-@export_group("Gravity")
-@export var baseGravityMult: float = 1.0
-
-
-@export_group("Jump")
-@export var minJump: float = 10                      # Shortest Jump
-@export var maxHeightHold: float = 0.2               # Maximum seconds the jump can be held for
-@export var jumpBuffer: float = 0.15                 # Seconds your jump is buffered for
-@export var holdGravityMult: float = 0.4             # Gravity multiplier while jump is held
-@export var releaseVelocityCut: float = 0.4          # Remaining upward velocity kept when jump is released early
 @export_subgroup("Squash And Stretch")
 @export var maxStretch: float = 2                    # Y velocity needed to reach maxStretch
 @export var maxStretchSpeed: int = 100
@@ -39,11 +22,33 @@ var respawnPoint: Vector2
 
 
 #	------------------------------ Movement ------------------------------
+@export_group("Gravity")
+@export var baseGravityMult: float = 1.0
+
+@export_group("Movement")
+@export var maxSpeed: float                  # Fraction of the distance to target speed covered per second while moving on the ground
+@export var groundAccel: float               # Fraction of the distance to target speed covered per second while moving in air
+@export var airAccel: float
+
+@export_group("Jump")
+@export var minJump: float = 10                      # Shortest Jump
+@export var maxHeightHold: float = 0.2               # Maximum seconds the jump can be held for
+@export var jumpBuffer: float = 0.15                 # Seconds your jump is buffered for
+@export var holdGravityMult: float = 0.4             # Gravity multiplier while jump is held
+@export var releaseVelocityCut: float = 0.4          # Remaining upward velocity kept when jump is released early
+
 var holdingJump: bool = false       # true right after you jump if you can still hold to go higher
 var currentJumpHold: float = 0.0    # seconds you have been holding a jump for
 var lastJumpInput: float = -1.0     # seconds since your last jump input, -1 means there is no active buffer
 var walking: bool = false           # if the player is walking side to side
 
+
+# 	------------------------------ Animation ------------------------------
+@export_group("animations")
+@onready var animatedSprite: AnimatedSprite2D = $AnimatedSprite2D
+@export var idleAnimation: SpriteFrames      # animation for player idle state
+@export var walkAnimation: SpriteFrames      # animation for player walking state
+var facing: float = 1.0
 
 func _ready() -> void:
 	respawnPoint = position
@@ -58,7 +63,8 @@ func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_axis("Left", "Right")
 	handleMovement(direction, delta)
-
+	
+	handleAnimations()
 	checkForInteractions()
 	move_and_slide()
 
@@ -103,13 +109,14 @@ func handleJumpLogic(delta: float):
 				lastJumpInput = -1.0
 
 
-func handleMovement(direction: float, delta: float):
+func handleMovement(direction: float, delta: float) -> void:
 	var rate := groundAccel if is_on_floor() else airAccel
 	var target: float
 
 	if direction:
 		moving(direction)
 		walking = true
+		facing = signf(direction)
 		target = maxSpeed * direction
 	else:
 		walking = false
@@ -202,3 +209,21 @@ func handleSquashStretch():
 		scale.x = 1
 	else:
 		scale.x = (1 / maxStretch) / (velocity.y / maxStretchSpeed)
+		
+func handleAnimations() -> void:
+	var desired: SpriteFrames = walkAnimation if walking else idleAnimation
+	if desired == null:
+		push_warning("handleAnimations: animation resource is null! walking=%s" % walking)
+		return
+
+	if animatedSprite.sprite_frames != desired:
+		animatedSprite.sprite_frames = desired
+		var names := animatedSprite.sprite_frames.get_animation_names()
+		if names.size() > 0:
+			animatedSprite.play(names[0])
+		else:
+			push_warning("handleAnimations: SpriteFrames has NO animations!")
+	elif not animatedSprite.is_playing():
+		animatedSprite.play()
+
+	animatedSprite.flip_h = facing < 0
