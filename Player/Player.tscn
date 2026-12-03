@@ -32,6 +32,7 @@ position = Vector2(0, -36)
 shape = SubResource("RectangleShape2D_edg1g")
 
 [node name="GeneralArea" type="Area2D" parent="." unique_id=103272862]
+position = Vector2(0, 36)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneralArea" unique_id=893158040]
@@ -40,8 +41,9 @@ shape = SubResource("CircleShape2D_2m5a4")
 [node name="Control" type="Control" parent="." unique_id=222953049]
 layout_mode = 3
 anchors_preset = 0
+offset_top = 36.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 76.0
 
 [node name="InteractText" type="Label" parent="Control" unique_id=1598227227]
 layout_mode = 0

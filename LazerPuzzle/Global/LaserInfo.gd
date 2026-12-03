@@ -14,6 +14,7 @@ func _process(delta: float) -> void:
 	updateAllLasers()
 
 func updateAllLasers() -> void:
+	allLasers = cleanArrayForFreedInstances(allLasers)
 	var stack: Array[Laser] = []     # seed worklist with every currently active laser
 	for laser in allLasers:
 		if laser and laser.enabled:
@@ -29,15 +30,20 @@ func updateAllLasers() -> void:
 		processed.append(laser)
 
 		laser.updateLaser()
-
-		var hit: Node2D = laser.objColliding
-		if hit is Repeater:
-			var repeater: Repeater = hit
-			repeater.updateLasers()
-			for next_laser in repeater.targetRays + repeater.rays:
-				if next_laser and next_laser not in processed and next_laser not in stack:
-					stack.append(next_laser)
+		if laser.objColliding:
+			var hit: Node2D = laser.objColliding
+			if hit is Repeater:
+				var repeater: Repeater = hit
+				repeater.updateLasers()
+				for next_laser in repeater.targetRays + repeater.rays:
+					if next_laser and next_laser not in processed and next_laser not in stack:
+						stack.append(next_laser)
 
 func removeLaser(laser:Laser):
 	if allLasers.find(laser):
 		allLasers.remove_at(allLasers.find(laser))
+func cleanArrayForFreedInstances(array:Array[Laser]):
+	for i in array.size():
+		if not is_instance_valid(array[i]):
+			array.remove_at(i)
+	return array

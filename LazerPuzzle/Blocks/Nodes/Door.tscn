@@ -7,8 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m5a4"]
 size = Vector2(20, 94)
 
-[node name="Door" type="Node2D" unique_id=942876811]
+[node name="Door" type="Node2D" unique_id=942876811 node_paths=PackedStringArray("textureRect")]
 script = ExtResource("1_0bnnf")
+textureRect = NodePath("OutlineSprite")
 
 [node name="OutlineSprite" type="TextureRect" parent="." unique_id=935167792]
 anchors_preset = 8

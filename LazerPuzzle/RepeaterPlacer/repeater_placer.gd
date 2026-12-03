@@ -2,7 +2,7 @@ extends Node2D
 class_name RepeaterPlacer
 
 @export_group("Laser Puzzles")
-#How many repeaters the player has
+#How many repeaters the player has at the start
 @export var maxRepeaters:int = 0
 @export var placeRange:int = 128
 
@@ -13,6 +13,7 @@ class_name RepeaterPlacer
 @export var mouseFollowParent:Control
 @export var raycastParent:Node2D
 @export var placeRangeVisual:TextureRect
+@export var repeaterCountLabel:Label
 
 @export_group("Visuals")
 @export var repeaterSprite:CompressedTexture2D
@@ -23,6 +24,9 @@ class_name RepeaterPlacer
 var repeaterTargets:Array[Node2D]
 
 const REPEATER = preload("uid://cwetnd7s2bgnt")
+
+#How many repeaters the player placed
+var repeatersPlaced = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,6 +45,7 @@ func _ready() -> void:
 			level = get_parent()
 		
 		createRangeVisual()
+		updateRepeaterCounter()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,14 +63,17 @@ func _process(delta: float) -> void:
 				canPlaceRepeater = false
 				targetPressed(i)
 				break
-		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange:
+		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
 			placeRepeater(repeaterTargets)
 	
 	#Deleting functionality
 	if Input.is_action_just_pressed("RemoveRepeater"):
-		for i in level.get_children():
-			if (i is Repeater and not i is Sensor) and i.mouseOver:
-				i.delete()
+		if player.position.distance_to(get_global_mouse_position()) < placeRange:
+			for i in level.get_children():
+				if (i is Repeater and not i is Sensor) and i.mouseOver:
+					repeatersPlaced -= 1
+					i.delete()
+					updateRepeaterCounter()
 	
 	updateRepeaterRotAndPos()
 	updateRepeaterSprite()
@@ -84,6 +92,8 @@ func targetPressed(target:Node2D):
 # places a repeater at the mouses position and resets the selected targets
 # ps- if the repeater emits its own laser without being powered
 func placeRepeater(targets,ps:bool = false):
+	repeatersPlaced += 1
+	updateRepeaterCounter()
 	var newRepeater:= REPEATER.instantiate()
 	newRepeater.position = outlineNode.global_position
 	newRepeater.texture.rotation = outlineNode.rotation
@@ -102,15 +112,18 @@ func placeRepeater(targets,ps:bool = false):
 func updateRepeaterSprite():
 	mouseFollowParent.position = get_global_mouse_position()
 	var showRepeater = true
-	for i in level.get_children():
-		if (i is Repeater) and i.mouseOver:
-			showRepeater = false
-			mouseFollowParent.visible = false
-	if showRepeater:
-		mouseFollowParent.visible = true
+	if isRepeaterGrounded():
+		for i in level.get_children():
+			if (i is Repeater) and i.mouseOver:
+				showRepeater = false
+				mouseFollowParent.visible = false
+		if showRepeater:
+			mouseFollowParent.visible = true
+	else:
+		mouseFollowParent.visible = false
 	
 	
-	if player.position.distance_to(get_global_mouse_position()) < placeRange:
+	if player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
 		outlineNode.modulate.g = 1
 		outlineNode.modulate.b = 1
 	else:
@@ -155,3 +168,11 @@ func findClosestCollider():
 				shortestRay = i
 				shortestDist = mouseFollowParent.position.distance_to(ray.get_collision_point())
 	return raycastParent.get_child(shortestRay).get_collider()
+
+func updateRepeaterCounter():
+	repeaterCountLabel.text = str(maxRepeaters - repeatersPlaced) + "/" +str(maxRepeaters)
+func isRepeaterGrounded():
+	for i:RayCast2D in raycastParent.get_children():
+		if i.is_colliding():
+			return true
+	return false

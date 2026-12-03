@@ -79,8 +79,7 @@ func updateLaserLength():
 		area_shape.shape = newShape
 
 func setupLaser():
-	line.default_color = LaserInfo.CHANELCOLORS[laserChanel]
-	end_particles.color = LaserInfo.CHANELCOLORS[laserChanel]
+	updateColor()
 	updateLaser()
 
 	if target:
@@ -133,3 +132,7 @@ func remove():
 				get_parent().targets.remove_at(get_parent().targets.find(target))
 
 	queue_free()
+
+func updateColor():
+	line.default_color = LaserInfo.CHANELCOLORS[laserChanel]
+	end_particles.color = LaserInfo.CHANELCOLORS[laserChanel]

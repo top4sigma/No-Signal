@@ -66,6 +66,8 @@ func _physics_process(delta: float) -> void:
 	handleMovement(direction, delta)
 	
 	handleAnimations()
+	
+	handleAnimations()
 	checkForInteractions()
 	move_and_slide()
 
@@ -121,6 +123,7 @@ func handleMovement(direction: float, delta: float) -> void:
 	if direction:
 		moving(direction)
 		walking = true
+		facing = signf(direction)
 		facing = signf(direction)
 		target = maxSpeed * direction
 	else:

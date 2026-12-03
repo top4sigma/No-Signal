@@ -3,16 +3,35 @@
 [ext_resource type="Script" uid="uid://dhyqgvnw0nq77" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.gd" id="1_w536r"]
 [ext_resource type="Texture2D" uid="uid://07wl6heu0shv" path="res://LazerPuzzle/Blocks/Sprites/Repeater.png" id="2_qhr66"]
 [ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="3_w776x"]
+[ext_resource type="Shader" uid="uid://g8sxavjnyinm" path="res://Shaders/outline.gdshader" id="4_aukcd"]
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="5_uxurc"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w776x"]
 blend_mode = 1
 
-[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent", "raycastParent", "placeRangeVisual")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxurc"]
+shader = ExtResource("4_aukcd")
+shader_parameter/enabled = true
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 2.000000095
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("5_uxurc")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent", "raycastParent", "placeRangeVisual", "repeaterCountLabel")]
 script = ExtResource("1_w536r")
 outlineNode = NodePath("MouseFollowParent/RepeaterOutline")
 mouseFollowParent = NodePath("MouseFollowParent")
 raycastParent = NodePath("MouseFollowParent/Raycasts")
 placeRangeVisual = NodePath("RepeaterPlaceRangeVisual")
+repeaterCountLabel = NodePath("RepeaterCountUi/RepeaterCountNumber")
 repeaterOffset = Vector2(-20.5, -10.5)
 bottomPos = Vector2(-20.5, -52)
 
@@ -84,3 +103,31 @@ offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_w776x")
+
+[node name="RepeaterCountUi" type="Control" parent="." unique_id=2140952939]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 10.0
+offset_right = 46.0
+offset_bottom = 50.0
+
+[node name="RepeaterCountVisual" type="TextureRect" parent="RepeaterCountUi" unique_id=2091954059]
+material = SubResource("ShaderMaterial_uxurc")
+layout_mode = 0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 93.0
+offset_bottom = 107.0
+texture = ExtResource("2_qhr66")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RepeaterCountNumber" type="Label" parent="RepeaterCountUi" unique_id=259637518]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 27.0
+offset_right = 203.0
+offset_bottom = 86.0
+text = "2/10"
+label_settings = SubResource("LabelSettings_g4v7s")
