@@ -24,6 +24,10 @@ LaserInfo="*uid://b2vtqkfss4qrd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
+
 [file_customization]
 
 folder_colors={

@@ -38,7 +38,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	updateLasers()
-	cleanRayLists()
+	#cleanRayLists()
 
 func createRepeater(targetNodes:Array[Node2D]):
 	if lasersIn.size() > 0:
@@ -48,6 +48,7 @@ func createRepeater(targetNodes:Array[Node2D]):
 	
 	updateLasers()
 
+#MB i should make this not update the stuff every frame :(
 func updateLasers():
 	if lasersIn.size() > 0 or powerSource:
 		if !powerSource:
@@ -57,11 +58,13 @@ func updateLasers():
 		for i in targetRays:
 			if i:
 				i.laserChanel = laserChanel
+				i.updateColor()
 				i.enable()
 		
 		for i in rays:
 			if i:
 				i.laserChanel = laserChanel
+				i.updateColor()
 				i.enable()
 	else:
 		for i in targetRays:
@@ -135,12 +138,12 @@ func scaleDown():
 #Removes all previously freed nodes from the ray and target ray lists
 func cleanRayLists():
 	#Need to fix, its like 1min but i dont wanna rn
-	for i in rays:
-		if not is_instance_valid(i):
-			rays.remove_at(rays.find(i))
-	for i in targetRays:
-		if not is_instance_valid(i):
-			targetRays.remove_at(targetRays.find(i))
+	for i in rays.size():
+		if not is_instance_valid(rays[i]):
+			rays.remove_at(i)
+	for i in targetRays.size():
+		if not is_instance_valid(rays[i]):
+			targetRays.remove_at(i)
 
 func followPlatform(moveVec:Vector2):
 	position += moveVec

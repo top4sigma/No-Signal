@@ -5,6 +5,7 @@ class_name Sensor
 signal hoverStateChanged
 
 @export var textureParent:Control
+@export var inputColor:int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
@@ -14,7 +15,8 @@ func _process(delta: float) -> void:
 	pass
 
 func rayStartedColliding(ray:Laser):
-	super.rayStartedColliding(ray)
+	if ray.laserChanel == inputColor:
+		super.rayStartedColliding(ray)
 
 func _on_mouse_area_mouse_entered() -> void:
 	super._on_mouse_area_mouse_entered()
