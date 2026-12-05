@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:Player/animations/jump/jump.png.import
-uid="uid://kah06gdfb186"
-path="res://.godot/imported/jump.png-e3102c0752bc4b6d4736d7d8f0fb8775.ctex"
-========
 uid="uid://7844nrbxenlq"
 path="res://.godot/imported/characterSpriteLegL.png-eb5c9c9190f9402d824cef5d2a11f968.ctex"
->>>>>>>> master:ToDelete/Sprites/characterSpriteLegL.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:Player/animations/jump/jump.png.import
-source_file="res://Player/animations/jump/jump.png"
-dest_files=["res://.godot/imported/jump.png-e3102c0752bc4b6d4736d7d8f0fb8775.ctex"]
-========
 source_file="res://ToDelete/Sprites/characterSpriteLegL.png"
 dest_files=["res://.godot/imported/characterSpriteLegL.png-eb5c9c9190f9402d824cef5d2a11f968.ctex"]
->>>>>>>> master:ToDelete/Sprites/characterSpriteLegL.png.import
 
 [params]
 

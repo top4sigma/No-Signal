@@ -3,12 +3,8 @@
 [ext_resource type="Script" uid="uid://c61iq7qhm24w2" path="res://Player/Player.gd" id="1_q3lat"]
 [ext_resource type="SpriteFrames" uid="uid://bno0ybel7awgc" path="res://Player/animations/idle/idle.res" id="2_q3lat"]
 [ext_resource type="SpriteFrames" uid="uid://7nyelkxc02g" path="res://Player/animations/walk/walk.res" id="3_tok1r"]
-<<<<<<< HEAD
-[ext_resource type="SpriteFrames" uid="uid://ctmqs5afahpr7" path="res://Player/animations/jump/jump.res" id="4_ddoul"]
-=======
 [ext_resource type="SpriteFrames" uid="uid://ctmqs5afahpr7" path="res://Player/animations/jump/jump.res" id="4_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://d28rmbhohgqji" path="res://Player/player_camera.tscn" id="4_ddoul"]
->>>>>>> master
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edg1g"]
 size = Vector2(64, 136)
@@ -21,7 +17,7 @@ collision_layer = 2
 script = ExtResource("1_q3lat")
 generalArea = NodePath("GeneralArea")
 interactText = NodePath("Control/InteractText")
-maxSpeed = 220.0
+maxSpeed = 270.0
 groundAccel = 60.0
 airAccel = 20.0
 minJump = 350.0
@@ -30,14 +26,9 @@ holdGravityMult = 0.01
 releaseVelocityCut = 0.6
 idleAnimation = ExtResource("2_q3lat")
 walkAnimation = ExtResource("3_tok1r")
-<<<<<<< HEAD
-jumpAnimation = ExtResource("4_ddoul")
-=======
 jumpAnimation = ExtResource("4_8g4oa")
->>>>>>> master
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368424839]
-position = Vector2(0, -36)
 shape = SubResource("RectangleShape2D_edg1g")
 
 [node name="GeneralArea" type="Area2D" parent="." unique_id=103272862]
@@ -63,10 +54,12 @@ offset_bottom = -37.0
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1515969113]
-position = Vector2(0, -63)
+position = Vector2(0, -27)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_q3lat")
-frame_progress = 0.6301624
+frame_progress = 0.19235384
+
+[node name="PlayerCamera" parent="." unique_id=2117907897 instance=ExtResource("4_ddoul")]
 
 [connection signal="area_entered" from="GeneralArea" to="." method="genAreaEntered_Area"]
 [connection signal="area_exited" from="GeneralArea" to="." method="genAreaExited_Area"]
