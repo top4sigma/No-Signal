@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="2_jbcbh"]
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="3_1wpnh"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="4_jbcbh"]
+[ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="5_1wpnh"]
 
 [node name="CameraTest" type="Node2D" unique_id=1910349549]
 script = ExtResource("1_vk2jm")
@@ -16,8 +17,20 @@ scale = Vector2(24.623615, 1.0181687)
 position = Vector2(446, 423)
 
 [node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("4_jbcbh")]
-offset_left = -570.0
-offset_top = -88.0
-offset_right = 734.0
-offset_bottom = 847.0
-scale = Vector2(1.9520127, 0.84310144)
+offset_left = -887.0001
+offset_top = -186.0
+offset_right = 416.99988
+offset_bottom = 749.0
+scale = Vector2(1.0358742, 0.8860279)
+
+[node name="CameraBoundingBox2" parent="." unique_id=519071451 instance=ExtResource("4_jbcbh")]
+offset_left = 442.0
+offset_top = -166.0
+offset_right = 1746.0
+offset_bottom = 769.0
+scale = Vector2(1.1804502, 0.8659543)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1909691372]
+position = Vector2(277, 294)
+scale = Vector2(26.839994, 1)
+texture = ExtResource("5_1wpnh")

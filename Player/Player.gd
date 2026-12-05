@@ -224,8 +224,6 @@ func handleAnimations() -> void:
 		push_warning("handleAnimations: animation resource is null! walking=%s" % walking)
 		return
 
-	if jumping:
-		desired.set_animation_loop("jump", false)
 
 	if animatedSprite.sprite_frames != desired:
 		animatedSprite.sprite_frames = desired

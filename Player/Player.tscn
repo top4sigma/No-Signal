@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bno0ybel7awgc" path="res://Player/animations/idle/idle.res" id="2_q3lat"]
 [ext_resource type="SpriteFrames" uid="uid://7nyelkxc02g" path="res://Player/animations/walk/walk.res" id="3_tok1r"]
 [ext_resource type="SpriteFrames" uid="uid://ctmqs5afahpr7" path="res://Player/animations/jump/jump.res" id="4_8g4oa"]
-[ext_resource type="PackedScene" uid="uid://d28rmbhohgqji" path="res://Player/player_camera.tscn" id="4_ddoul"]
+[ext_resource type="PackedScene" uid="uid://d28rmbhohgqji" path="res://Player/Camera/player_camera.tscn" id="4_ddoul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edg1g"]
 size = Vector2(64, 136)

@@ -18,10 +18,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	moveCam()
 	clampCam()
-	
+	handleLevelSwitching()
+
+func handleLevelSwitching():
+	if currentBox:
+		if !positionInBox(global_position,currentBox):
+			print("Wilt")
+			currentBox = findCurrentBox()
+	else:
+		currentBox = findCurrentBox()
 func clampCam():
 	cam.position = cam.position.clamp(global_position - maxCamDist,global_position + maxCamDist) #Clamps to player range
-	cam.position = cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2) #Clamps to bounding box
+	if currentBox:
+		cam.position = cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2) #Clamps to bounding box
 func moveCam():
 	var moveSpeed = positionSmoothingSpeed + (positionSmoothingSpeed * (pow(positionSmoothingMult, cam.position.distance_to(global_position))))
 	var moveMult = Vector2(abs(cam.position.x - global_position.x),abs(cam.position.y - global_position.y)).normalized()
