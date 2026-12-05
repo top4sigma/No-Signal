@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://djoslutj0vhgo"]
+
+[ext_resource type="Script" uid="uid://20mkht2kcdpr" path="res://Player/Camera/camera_bounding_box.gd" id="1_kry1c"]
+
+[node name="CameraBoundingBox" type="ColorRect" unique_id=1268155747]
+modulate = Color(1, 1, 1, 0.38431373)
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_kry1c")

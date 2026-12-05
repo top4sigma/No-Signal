@@ -3,13 +3,21 @@
 [ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_vk2jm"]
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="2_jbcbh"]
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="3_1wpnh"]
+[ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="4_jbcbh"]
 
 [node name="CameraTest" type="Node2D" unique_id=1910349549]
 script = ExtResource("1_vk2jm")
 
 [node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("2_jbcbh")]
 position = Vector2(523, 659)
-scale = Vector2(11.180002, 1)
+scale = Vector2(24.623615, 1.0181687)
 
 [node name="CharacterController" parent="." unique_id=201973950 instance=ExtResource("3_1wpnh")]
 position = Vector2(446, 423)
+
+[node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("4_jbcbh")]
+offset_left = -570.0
+offset_top = -88.0
+offset_right = 734.0
+offset_bottom = 847.0
+scale = Vector2(1.9520127, 0.84310144)
