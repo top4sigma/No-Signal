@@ -1,0 +1,23 @@
+extends Node2D
+
+@export var player:Player
+@export var spawnLevel:LevelHolder
+
+var levels:Array[LevelHolder]
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	for i in get_children():
+		if i is LevelHolder:
+			i.player = player
+			levels.append(i)
+			i.loadLevel()
+	spawnLevel.loadLevel()
+	respawnPlayer(spawnLevel.getPlayerSpawn())
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func respawnPlayer(position:Vector2):
+	player.position = position

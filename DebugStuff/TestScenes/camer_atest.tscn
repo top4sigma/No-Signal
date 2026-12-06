@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxx8qmqpegmnd"]
 
-[ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_vk2jm"]
+[ext_resource type="Script" uid="uid://d3mp8mqljju25" path="res://GeneralStuff/Level/LevelScr.gd" id="1_q4613"]
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="2_jbcbh"]
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="3_1wpnh"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="4_jbcbh"]
@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://dkbqrswsharpw" path="res://DebugStuff/DebugAssets/wind-sound-fx.mp3" id="7_ktk4o"]
 
 [node name="CameraTest" type="Node2D" unique_id=1910349549]
-script = ExtResource("1_vk2jm")
+script = ExtResource("1_q4613")
 
 [node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("2_jbcbh")]
 position = Vector2(523, 659)

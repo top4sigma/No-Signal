@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6ulj5clr2lji"]
+
+[ext_resource type="PackedScene" uid="uid://00axinnlpttg" path="res://GeneralStuff/world.tscn" id="1_fouft"]
+[ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="2_jabmo"]
+
+[node name="LaserWorld" unique_id=1915655582 node_paths=PackedStringArray("spawnLevel") instance=ExtResource("1_fouft")]
+spawnLevel = NodePath("LevelHolder")
+
+[node name="LevelHolder" parent="." index="1" unique_id=340135677 instance=ExtResource("2_jabmo")]
+
+[node name="LevelHolder2" parent="." index="2" unique_id=84300054 instance=ExtResource("2_jabmo")]
+position = Vector2(1151, 1)

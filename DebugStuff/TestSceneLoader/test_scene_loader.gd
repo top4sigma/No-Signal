@@ -20,8 +20,13 @@ func _process(delta: float) -> void:
 			var button = button_container.get_child(i)
 			if button.is_hovered():
 				var new = scenes[i].instantiate()
-				get_parent().add_child(new)
 				if new is LevelHolder:
-					new.loadLevel()
+					var boundBox:CameraBoundingBox = new.boundBox
+					new = new.level.instantiate()
+					var newBoundBox = boundBox.duplicate()
+					get_parent().add_child(newBoundBox)
+				get_parent().add_child(new)
+				if new is Level:
+					new.setupWithoutHolder()
 				queue_free()
 		

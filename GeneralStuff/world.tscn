@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://00axinnlpttg"]
+
+[ext_resource type="Script" uid="uid://cjsh8alypp1o0" path="res://GeneralStuff/world.gd" id="1_17ejs"]
+[ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="2_2vudh"]
+
+[node name="World" type="Node2D" unique_id=1915655582 node_paths=PackedStringArray("player", "spawnLevel")]
+script = ExtResource("1_17ejs")
+player = NodePath("CharacterController")
+spawnLevel = NodePath("")
+
+[node name="CharacterController" parent="." unique_id=201973950 instance=ExtResource("2_2vudh")]
+position = Vector2(446, 423)

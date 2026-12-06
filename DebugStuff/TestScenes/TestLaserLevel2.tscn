@@ -4,33 +4,32 @@
 [ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="2_8j5eu"]
 [ext_resource type="PackedScene" uid="uid://kmdcjg35plpg" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.tscn" id="3_nvdvc"]
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="4_lwjlj"]
-[ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="5_j1ymk"]
 [ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="6_vtyqo"]
 [ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="7_8x0j3"]
 [ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="8_mlcy2"]
 [ext_resource type="PackedScene" uid="uid://bw4nkbwsxqhdb" path="res://LazerPuzzle/Blocks/Nodes/moving_platform.tscn" id="9_br32c"]
+[ext_resource type="PackedScene" uid="uid://dfdify5elsk4h" path="res://Player/SpawnPoint.tscn" id="10_8j5eu"]
 
-[node name="TestLaserLevel" type="Node2D" unique_id=1910349549]
+[node name="TestLaserLevel" type="Node2D" unique_id=1910349549 node_paths=PackedStringArray("playerSpawnPoint")]
 script = ExtResource("1_4barh")
+playerSpawnPoint = NodePath("PlayerSpawnPoint")
 
 [node name="IdkWtfIWasDoing" parent="." unique_id=710249352 instance=ExtResource("2_8j5eu")]
 modulate = Color(0.66109896, 0.66109896, 0.6610989, 1)
+offset_right = 1152.0
+offset_bottom = 648.0
 pivot_offset = Vector2(1675, 228)
 
-[node name="RepeaterPlacer" parent="." unique_id=723514083 node_paths=PackedStringArray("player") instance=ExtResource("3_nvdvc")]
+[node name="RepeaterPlacer" parent="." unique_id=723514083 instance=ExtResource("3_nvdvc")]
 maxRepeaters = 2
-player = NodePath("../CharacterController")
 
 [node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("4_lwjlj")]
-position = Vector2(523, 659)
-scale = Vector2(11.180002, 1)
+position = Vector2(575, 654.00006)
+scale = Vector2(9, 0.815)
 
 [node name="EnvBox2" parent="." unique_id=1525791885 instance=ExtResource("4_lwjlj")]
-position = Vector2(942, 328)
-scale = Vector2(-11.780245, 0.23814367)
-
-[node name="CharacterController" parent="." unique_id=201973950 instance=ExtResource("5_j1ymk")]
-position = Vector2(446, 423)
+position = Vector2(702, 335)
+scale = Vector2(7, 0.25)
 
 [node name="LaserBlock" parent="." unique_id=675301806 instance=ExtResource("6_vtyqo")]
 position = Vector2(52, 552)
@@ -63,3 +62,6 @@ position = Vector2(157, 584)
 targetPos = Vector2(0, -400)
 moveFrames = 120
 sensors = [NodePath("../Sensor")]
+
+[node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("10_8j5eu")]
+position = Vector2(310, 437)

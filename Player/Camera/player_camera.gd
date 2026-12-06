@@ -27,9 +27,14 @@ func _process(delta: float) -> void:
 func handleLevelSwitching():
 	if currentBox:
 		if !positionInBox(global_position,currentBox):
+			currentBox.cameraUnfocusedOnBox()
 			currentBox = findCurrentBox()
+			if currentBox:
+				currentBox.cameraFocusedOnBox()
 	else:
 		currentBox = findCurrentBox()
+		if currentBox:
+			currentBox.cameraFocusedOnBox()
 func clampCam():
 	var playerClampTargetPos :Vector2 = cam.position.clamp(global_position - maxCamDist,global_position + maxCamDist) #Clamps to player range
 	if !currentBox:

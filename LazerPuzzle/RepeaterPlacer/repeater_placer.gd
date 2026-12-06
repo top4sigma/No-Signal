@@ -29,6 +29,8 @@ const REPEATER = preload("uid://cwetnd7s2bgnt")
 var placingRepeater:bool = false
 var placingPosition:Vector2
 
+var bodiesColliding:int = 0        #The number of bodies colliding with the ground check area
+
 #How many repeaters the player placed
 var repeatersPlaced = 0
 
@@ -36,9 +38,13 @@ var repeatersPlaced = 0
 func _ready() -> void:
 	# makes sure that the player is set even if the level creator didn't set it manualy
 	if not player or not is_instance_valid(player):
-		for i in get_parent().get_children():
-			if i is Player:
-				player = i
+		if get_parent().player:
+			#Set To Parent
+			player = get_parent().player
+		else:
+			for i in get_parent().get_children():
+				if i is Player:
+					player = i
 	
 	# Makes sure that level is set even if the level creator didnt set it manualy
 	if level:
@@ -70,7 +76,7 @@ func _process(delta: float) -> void:
 					i.delete()
 					updateRepeaterCounter()
 				break
-		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters and isRepeaterGrounded():
+		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters and isRepeaterGrounded() and bodiesColliding == 0:
 			startRepeaterPlacement()
 	
 	#Deleting functionality
@@ -104,12 +110,11 @@ func targetPressed(target:Node2D):
 
 
 # places a repeater at the mouses position and resets the selected targets
-# ps- if the repeater emits its own laser without being powered
-func placeRepeater(targets:Array,position:Vector2,ps:bool = false):
+# ps- if the repeater emits its own laser without being powerednewRepeater.global_position = pos
+func placeRepeater(targets:Array,pos:Vector2,ps:bool = false):
 	repeatersPlaced += 1
 	updateRepeaterCounter()
 	var newRepeater:= REPEATER.instantiate()
-	newRepeater.position = position
 	newRepeater.texture.rotation = outlineNode.rotation
 	newRepeater.powerSource = ps
 	newRepeater.repeaterPlacer = self
@@ -118,6 +123,7 @@ func placeRepeater(targets:Array,position:Vector2,ps:bool = false):
 
 		newRepeater.platform = closestCollider.get_parent()
 	get_parent().add_child(newRepeater)
+	newRepeater.global_position = pos
 	newRepeater.createRepeater(repeaterTargets)
 	repeaterTargets.clear()
 	
@@ -127,7 +133,7 @@ func placeRepeater(targets:Array,position:Vector2,ps:bool = false):
 func updateRepeaterSprite():
 	if not placingRepeater:
 		outlineNode.modulate.a = 0.8
-		mouseFollowParent.position = get_global_mouse_position()
+		mouseFollowParent.global_position = get_global_mouse_position()
 		var showRepeater = true
 		if isRepeaterGrounded():
 			for i in level.get_children():
@@ -140,7 +146,7 @@ func updateRepeaterSprite():
 			mouseFollowParent.visible = false
 		
 		
-		if player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
+		if player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters and bodiesColliding == 0:
 			outlineNode.modulate.g = 1
 			outlineNode.modulate.b = 1
 		else:
@@ -158,13 +164,13 @@ func updateRepeaterRotAndPos():
 		for i in raycastParent.get_child_count():
 			var ray:RayCast2D = raycastParent.get_child(i)
 			if ray.is_colliding():
-				if (shortestRay == -1) or (mouseFollowParent.position.distance_to(ray.get_collision_point()) < shortestDist):
+				if (shortestRay == -1) or (mouseFollowParent.global_position.distance_to(ray.get_collision_point()) < shortestDist):
 					shortestRay = i
-					shortestDist = mouseFollowParent.position.distance_to(ray.get_collision_point())
+					shortestDist = mouseFollowParent.global_position.distance_to(ray.get_collision_point())
 		if shortestRay != -1:
 			
 			outlineNode.rotation = raycastParent.get_child(shortestRay).rotation
-			var dist = raycastParent.get_child(shortestRay).get_collision_point().distance_to(mouseFollowParent.position)
+			var dist = raycastParent.get_child(shortestRay).get_collision_point().distance_to(mouseFollowParent.global_position)
 			var xMult = cos(outlineNode.rotation + PI/2)
 			var yMult = sin(outlineNode.rotation + PI/2)
 			var xPos = bottomPos.x + (xMult * dist)
@@ -178,7 +184,7 @@ func createRangeVisual():
 	placeRangeVisual.size = Vector2(placeRange * 2,placeRange * 2)
 
 func updateRangeVisual():
-	placeRangeVisual.position = Vector2(player.position.x - (placeRange),player.position.y - (placeRange))
+	placeRangeVisual.global_position = Vector2(player.position.x - (placeRange),player.position.y - (placeRange))
 
 func findClosestCollider():
 	var shortestRay = -1
@@ -186,9 +192,9 @@ func findClosestCollider():
 	for i in raycastParent.get_child_count():
 		var ray:RayCast2D = raycastParent.get_child(i)
 		if ray.is_colliding():
-			if (shortestRay == -1) or (mouseFollowParent.position.distance_to(ray.get_collision_point()) < shortestDist):
+			if (shortestRay == -1) or (mouseFollowParent.global_position.distance_to(ray.get_collision_point()) < shortestDist):
 				shortestRay = i
-				shortestDist = mouseFollowParent.position.distance_to(ray.get_collision_point())
+				shortestDist = mouseFollowParent.global_position.distance_to(ray.get_collision_point())
 	return raycastParent.get_child(shortestRay).get_collider()
 
 func updateRepeaterCounter():
@@ -235,3 +241,13 @@ func restart():
 	if placingRepeater:
 		endRepeaterPlacement()
 	updateRepeaterCounter()
+
+
+func groundCheckEntered(body: Node2D) -> void:
+	if not body is Player:
+		bodiesColliding += 1
+
+
+func groundCheckExited(body: Node2D) -> void:
+	if not body is Player:
+		bodiesColliding -= 1

@@ -14,7 +14,7 @@ mouse_filter = 1
 [node name="TextureRect" type="TextureRect" parent="." unique_id=107880500]
 z_index = -1
 layout_mode = 0
-offset_right = 1159.0
+offset_right = 1152.0
 offset_bottom = 648.0
 pivot_offset = Vector2(649, -151)
 texture = ExtResource("1_53mcx")

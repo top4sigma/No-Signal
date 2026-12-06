@@ -6,6 +6,8 @@
 [ext_resource type="Shader" uid="uid://g8sxavjnyinm" path="res://Shaders/outline.gdshader" id="4_aukcd"]
 [ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="5_uxurc"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w776x"]
 blend_mode = 1
 
@@ -50,6 +52,12 @@ offset_top = -52.0
 offset_right = 20.5
 pivot_offset = Vector2(20.5, 52)
 texture = ExtResource("2_qhr66")
+
+[node name="PlacementGroundCheck" type="Area2D" parent="MouseFollowParent/RepeaterOutline" unique_id=1794929830]
+position = Vector2(20.5, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseFollowParent/RepeaterOutline/PlacementGroundCheck" unique_id=989760024]
+shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Raycasts" type="Node2D" parent="MouseFollowParent" unique_id=1766287480]
 
@@ -128,7 +136,11 @@ label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="TintRect" type="ColorRect" parent="." unique_id=1633254020]
 visible = false
-z_index = 5
+z_index = 4
 offset_right = 1162.0
 offset_bottom = 662.0
+mouse_filter = 1
 color = Color(0, 0, 0, 0.5882353)
+
+[connection signal="body_entered" from="MouseFollowParent/RepeaterOutline/PlacementGroundCheck" to="." method="groundCheckEntered"]
+[connection signal="body_exited" from="MouseFollowParent/RepeaterOutline/PlacementGroundCheck" to="." method="groundCheckExited"]

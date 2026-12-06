@@ -6,9 +6,12 @@ class_name LaserLevel
 
 @export var savedDuplicates:Array        #Array of all the objects at the saved state of the level
 
+
+
 var allLasers:Array[Laser]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	updateAllLasers()
 	if not repeaterPlacer:
 		for i in get_children():
@@ -53,3 +56,15 @@ func cleanArrayForFreedInstances(array:Array[Laser]):
 		if array.size() > i and not is_instance_valid(array[i]):
 			array.remove_at(i)
 	return array
+
+func extraFreezeFunctionality():
+	super.extraFreezeFunctionality()
+	repeaterPlacer.visible = false
+
+func extraUnfreezeFunctionality():
+	super.extraUnfreezeFunctionality()
+	repeaterPlacer.visible = true
+
+func setupWithoutHolder():
+	super.setupWithoutHolder()
+	repeaterPlacer.player = player

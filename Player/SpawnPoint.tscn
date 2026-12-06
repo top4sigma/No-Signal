@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfdify5elsk4h"]
+
+[ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="1_jkura"]
+[ext_resource type="Script" uid="uid://cq4exqx5vvlta" path="res://Player/spawn_point.gd" id="2_cvmmn"]
+
+[node name="PlayerSpawnPoint" type="Sprite2D" unique_id=761695661]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_jkura")
+script = ExtResource("2_cvmmn")

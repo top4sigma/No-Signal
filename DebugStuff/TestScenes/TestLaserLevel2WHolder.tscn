@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://by2kjrrm7vk7f" path="res://DebugStuff/TestScenes/TestLaserLevel2.tscn" id="2_oxc4y"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="3_63vng"]
 
-[node name="LevelHolder" unique_id=340135677 instance=ExtResource("1_lwre2")]
+[node name="LevelHolder" unique_id=340135677 node_paths=PackedStringArray("boundBox") instance=ExtResource("1_lwre2")]
 level = ExtResource("2_oxc4y")
+boundBox = NodePath("CameraBoundingBox")
 
 [node name="CameraBoundingBox" parent="." index="0" unique_id=1268155747 instance=ExtResource("3_63vng")]
 

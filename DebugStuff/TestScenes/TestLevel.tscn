@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk7mnbuuq17de"]
 
-[ext_resource type="Script" uid="uid://d3mp8mqljju25" path="res://ForLater/LevelScr.gd" id="1_aajek"]
+[ext_resource type="Script" uid="uid://d3mp8mqljju25" path="res://GeneralStuff/Level/LevelScr.gd" id="1_aajek"]
 [ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="1_pyfw7"]
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="2_aajek"]
 
