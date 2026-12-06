@@ -8,7 +8,6 @@ var lasersIn:Array[Laser]:
 	set(value):
 		lasersIn = value
 		updateLasers()
-var level:LaserLevel
 var selected = false
 
 @export var powerSource = false
@@ -33,13 +32,11 @@ func _ready() -> void:
 		platform.move.connect(followPlatform)
 	texture.material = ShaderMaterial.new()
 	texture.material.shader = OUTLINE.duplicate()
-	if not level:
-		if get_parent() is LaserLevel:
-			level = get_parent()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
+	updateOutline()
 	updateLasers()
 	#cleanRayLists()
 
@@ -122,7 +119,7 @@ func updateOutline():
 		if mouseOver:
 			if selected:
 				texture.material.set_shader_parameter("enabled",true)
-				texture.material.set_shader_parameter("color",Color.GRAY)
+				texture.material.set_shader_parameter("color",Color.BLACK)
 			else:
 				texture.material.set_shader_parameter("enabled",true)
 				texture.material.set_shader_parameter("color",Color.WHITE)
@@ -130,13 +127,18 @@ func updateOutline():
 		elif selected:
 			highlighted = false
 			texture.material.set_shader_parameter("enabled",true)
-			texture.material.set_shader_parameter("color",Color.BLACK)
+			texture.material.set_shader_parameter("color",Color.GRAY)
 		else:
 			highlighted = false
 			texture.material.set_shader_parameter("enabled",false)
 	else:
-		highlighted = false
-		texture.material.set_shader_parameter("enabled",false)
+		if mouseOver and repeaterPlacer.player.position.distance_to(position) < repeaterPlacer.placeRange:
+			highlighted = true
+			texture.material.set_shader_parameter("enabled",true)
+			texture.material.set_shader_parameter("color",Color.RED)
+		else:
+			highlighted = false
+			texture.material.set_shader_parameter("enabled",false)
 func scaleUp():
 	for i in selectedLerpFrames:
 		texture.scale = Vector2(lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)),lerpf(1,selectedScale,i/(selectedLerpFrames * 1.0)))

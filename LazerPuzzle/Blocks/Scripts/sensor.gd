@@ -49,5 +49,28 @@ func scaleDown():
 		await get_tree().process_frame
 
 func updateOutline():
-	super.updateOutline()
+	if repeaterPlacer.placingRepeater:
+		if mouseOver:
+			if selected:
+				texture.material.set_shader_parameter("enabled",true)
+				texture.material.set_shader_parameter("color",Color.BLACK)
+			else:
+				texture.material.set_shader_parameter("enabled",true)
+				texture.material.set_shader_parameter("color",Color.WHITE)
+			highlighted = true
+		elif selected:
+			highlighted = false
+			texture.material.set_shader_parameter("enabled",true)
+			texture.material.set_shader_parameter("color",Color.GRAY)
+		else:
+			highlighted = false
+			texture.material.set_shader_parameter("enabled",false)
+	else:
+		if mouseOver:
+			highlighted = true
+			texture.material.set_shader_parameter("enabled",true)
+			texture.material.set_shader_parameter("color",Color.GRAY)
+		else:
+			highlighted = false
+			texture.material.set_shader_parameter("enabled",false)
 	hoverStateChanged.emit()

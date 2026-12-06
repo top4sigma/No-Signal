@@ -33,20 +33,24 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if topPos:
-		if platform.position != targetPos:
-			var originalPos = platform.position
-			platform.position.x = move_toward(platform.position.x,targetPos.x,moveVector.x)
-			platform.position.y = move_toward(platform.position.y,targetPos.y,moveVector.y)
-			move.emit(platform.position - originalPos)
-	else:
-		if platform.position != Vector2.ZERO:
-			var originalPos = platform.position
-			platform.position.x = move_toward(platform.position.x,0,moveVector.x)
-			platform.position.y = move_toward(platform.position.y,0,moveVector.y)
-			move.emit(platform.position - originalPos)
+	if not freeze:
+		if topPos:
+			if platform.position != targetPos:
+				var originalPos = platform.position
+				platform.position.x = move_toward(platform.position.x,targetPos.x,moveVector.x)
+				platform.position.y = move_toward(platform.position.y,targetPos.y,moveVector.y)
+				move.emit(platform.position - originalPos)
+		else:
+			if platform.position != Vector2.ZERO:
+				var originalPos = platform.position
+				platform.position.x = move_toward(platform.position.x,0,moveVector.x)
+				platform.position.y = move_toward(platform.position.y,0,moveVector.y)
+				move.emit(platform.position - originalPos)
 func activate():
 	topPos = true
 
 func deactivate():
 	topPos = false
+func reset():
+	super.reset()
+	platform.position = Vector2.ZERO

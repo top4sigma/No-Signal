@@ -40,6 +40,7 @@ points = PackedVector2Array(0, 0, 0, 0)
 width_curve = SubResource("Curve_ejyb8")
 
 [node name="LaserEnd" type="Node2D" parent="." unique_id=2000914081]
+visible = false
 position = Vector2(10, 0)
 
 [node name="EndParticles" type="CPUParticles2D" parent="LaserEnd" unique_id=1311292891]

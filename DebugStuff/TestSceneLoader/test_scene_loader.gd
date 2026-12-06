@@ -19,6 +19,9 @@ func _process(delta: float) -> void:
 		for i in button_container.get_child_count():
 			var button = button_container.get_child(i)
 			if button.is_hovered():
-				get_parent().add_child(scenes[i].instantiate())
+				var new = scenes[i].instantiate()
+				get_parent().add_child(new)
+				if new is LevelHolder:
+					new.loadLevel()
 				queue_free()
 		

@@ -61,9 +61,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("DIE"):
-		respawn()
-
 	applyGravity(delta)
 	handleJumpLogic(delta)
 
@@ -135,7 +132,7 @@ func handleMovement(direction: float, delta: float) -> void:
 	velocity.x = lerpf(velocity.x, target, 1.0 - exp(-rate * delta))
 
 
-func respawn():
+func restart():
 	position = respawnPoint
 
 
@@ -248,15 +245,6 @@ func handleAnimations() -> void:
 	animatedSprite.flip_h = facing < 0
 
 func handleSounds() -> void:
-	#if walking && is_on_floor():
-		#if soundPlayer.stream != walkSound:
-			#soundPlayer.stream = walkSound
-		#if not soundPlayer.playing:
-			#soundPlayer.play()
-	#else:
-		#soundPlayer.stop()
-	
-	print(soundPlayer.playing)
 	if !soundPlayer.playing:
 		soundPlayer.play()
 		

@@ -44,6 +44,6 @@ func removeLaser(laser:Laser):
 		allLasers.remove_at(allLasers.find(laser))
 func cleanArrayForFreedInstances(array:Array[Laser]):
 	for i in array.size():
-		if not is_instance_valid(array[i]):
+		if array.size() > i and not is_instance_valid(array[i]):
 			array.remove_at(i)
 	return array

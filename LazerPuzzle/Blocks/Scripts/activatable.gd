@@ -10,6 +10,8 @@ var active = false
 
 const OUTLINE = preload("uid://g8sxavjnyinm")
 
+var freeze:bool = false    #on when placing a repeater
+
 func _ready() -> void:
 	updateState()
 	if textureRect:
@@ -53,3 +55,10 @@ func updateHighlight():
 				highlight = true
 		if not highlight:
 			textureRect.material.set_shader_parameter("enabled",false)
+
+func reset():
+	active = flipActivation
+	if flipActivation:
+		activate()
+	else:
+		deactivate()

@@ -14,6 +14,7 @@ class_name RepeaterPlacer
 @export var raycastParent:Node2D
 @export var placeRangeVisual:TextureRect
 @export var repeaterCountLabel:Label
+@export var tintRect:ColorRect
 
 @export_group("Visuals")
 @export var repeaterSprite:CompressedTexture2D
@@ -34,7 +35,7 @@ var repeatersPlaced = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# makes sure that the player is set even if the level creator didn't set it manualy
-	if not player:
+	if not player or not is_instance_valid(player):
 		for i in get_parent().get_children():
 			if i is Player:
 				player = i
@@ -46,33 +47,31 @@ func _ready() -> void:
 	else:
 		if get_parent() is LaserLevel:
 			level = get_parent()
-		
 		createRangeVisual()
 		updateRepeaterCounter()
-		
 	for i in level.get_children():
 			if i is Repeater:
 				i.repeaterPlacer = self
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:	
-	#Restart functionality
-	if Input.is_action_just_pressed("DIE"):
-		print(repeaterTargets)
-		repeaterTargets.clear()
+func _process(delta: float) -> void:
 	
 	#Placing and selecting repeaters/sensors
 	if Input.is_action_just_pressed("PlaceRepeater"):
 		var canPlaceRepeater = true
 		for i in level.get_children():
-			if (i is Repeater) and i.mouseOver and placingRepeater:
+			if (i is Repeater) and i.mouseOver:
 				canPlaceRepeater = false
-				targetPressed(i)
+				if placingRepeater:
+					targetPressed(i)
+				elif not i is Sensor and player.position.distance_to(get_global_mouse_position()) < placeRange:
+					repeatersPlaced -= 1
+					i.delete()
+					updateRepeaterCounter()
 				break
-		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
-			placingRepeater = true
-			placingPosition = outlineNode.global_position
+		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters and isRepeaterGrounded():
+			startRepeaterPlacement()
 	
 	#Deleting functionality
 	if Input.is_action_just_pressed("RemoveRepeater"):
@@ -85,15 +84,10 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("FinalizeRepeaterPlacement") and placingRepeater:
 		placeRepeater(repeaterTargets,placingPosition)
-		placingRepeater = false
-		repeaterTargets.clear()
+		endRepeaterPlacement()
 	
 	if Input.is_action_just_pressed("Cancel"):
-		placingRepeater = false
-		for i in level.get_children():
-			if i is Repeater:
-				i.deselect()
-				i.updateOutline()
+		endRepeaterPlacement()
 	
 	updateRepeaterRotAndPos()
 	updateRepeaterSprite()
@@ -131,47 +125,54 @@ func placeRepeater(targets:Array,position:Vector2,ps:bool = false):
 		if i.is_in_group("LaserTarget"):
 			i.deselect()
 func updateRepeaterSprite():
-	mouseFollowParent.position = get_global_mouse_position()
-	var showRepeater = true
-	if isRepeaterGrounded():
-		for i in level.get_children():
-			if (i is Repeater) and i.mouseOver:
-				showRepeater = false
-				mouseFollowParent.visible = false
-		if showRepeater:
-			mouseFollowParent.visible = true
+	if not placingRepeater:
+		outlineNode.modulate.a = 0.8
+		mouseFollowParent.position = get_global_mouse_position()
+		var showRepeater = true
+		if isRepeaterGrounded():
+			for i in level.get_children():
+				if (i is Repeater) and i.mouseOver:
+					showRepeater = false
+					mouseFollowParent.visible = false
+			if showRepeater:
+				mouseFollowParent.visible = true
+		else:
+			mouseFollowParent.visible = false
+		
+		
+		if player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
+			outlineNode.modulate.g = 1
+			outlineNode.modulate.b = 1
+		else:
+			outlineNode.modulate.g = 0
+			outlineNode.modulate.b = 0
 	else:
-		mouseFollowParent.visible = false
-	
-	
-	if player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
-		outlineNode.modulate.g = 1
-		outlineNode.modulate.b = 1
-	else:
-		outlineNode.modulate.g = 0
-		outlineNode.modulate.b = 0
+		mouseFollowParent.visible = true
+		outlineNode.modulate.a = 0.5
+		tintRect.position = get_viewport().get_camera_2d().position - (tintRect.size / 2)
 
 func updateRepeaterRotAndPos():
-	var shortestRay = -1
-	var shortestDist = 0
-	for i in raycastParent.get_child_count():
-		var ray:RayCast2D = raycastParent.get_child(i)
-		if ray.is_colliding():
-			if (shortestRay == -1) or (mouseFollowParent.position.distance_to(ray.get_collision_point()) < shortestDist):
-				shortestRay = i
-				shortestDist = mouseFollowParent.position.distance_to(ray.get_collision_point())
-	if shortestRay != -1:
-		
-		outlineNode.rotation = raycastParent.get_child(shortestRay).rotation
-		var dist = raycastParent.get_child(shortestRay).get_collision_point().distance_to(mouseFollowParent.position)
-		var xMult = cos(outlineNode.rotation + PI/2)
-		var yMult = sin(outlineNode.rotation + PI/2)
-		var xPos = bottomPos.x + (xMult * dist)
-		var yPos = bottomPos.y + (yMult * dist)
-		outlineNode.position = Vector2(xPos,yPos)
-	else:
-		outlineNode.rotation = 0
-		outlineNode.position = repeaterOffset
+	if not placingRepeater:
+		var shortestRay = -1
+		var shortestDist = 0
+		for i in raycastParent.get_child_count():
+			var ray:RayCast2D = raycastParent.get_child(i)
+			if ray.is_colliding():
+				if (shortestRay == -1) or (mouseFollowParent.position.distance_to(ray.get_collision_point()) < shortestDist):
+					shortestRay = i
+					shortestDist = mouseFollowParent.position.distance_to(ray.get_collision_point())
+		if shortestRay != -1:
+			
+			outlineNode.rotation = raycastParent.get_child(shortestRay).rotation
+			var dist = raycastParent.get_child(shortestRay).get_collision_point().distance_to(mouseFollowParent.position)
+			var xMult = cos(outlineNode.rotation + PI/2)
+			var yMult = sin(outlineNode.rotation + PI/2)
+			var xPos = bottomPos.x + (xMult * dist)
+			var yPos = bottomPos.y + (yMult * dist)
+			outlineNode.position = Vector2(xPos,yPos)
+		else:
+			outlineNode.rotation = 0
+			outlineNode.position = repeaterOffset
 
 func createRangeVisual():
 	placeRangeVisual.size = Vector2(placeRange * 2,placeRange * 2)
@@ -197,3 +198,40 @@ func isRepeaterGrounded():
 		if i.is_colliding():
 			return true
 	return false
+
+func endRepeaterPlacement():
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	placingRepeater = false
+	repeaterTargets.clear()
+	updateRangeVisual()
+	updateRepeaterRotAndPos()
+	tintRect.visible = false
+	for i in level.get_children():
+		if i is Repeater:
+			i.deselect()
+			i.updateOutline()
+			i.z_index = 0
+		elif i is LaserActivatable:
+			i.freeze = false
+func startRepeaterPlacement():
+	for i in level.get_children():
+		if i is Repeater:
+			i.z_index = 6
+		elif i is LaserActivatable:
+			i.freeze = true
+	placingRepeater = true
+	placingPosition = outlineNode.global_position
+	tintRect.position = get_viewport().get_camera_2d().position - (tintRect.size / 2)
+	tintRect.visible = true
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+
+func restart():
+	repeatersPlaced = 0
+	for i in level.get_children():
+		if i is Repeater and not i is Sensor:
+			i.delete()
+		if i is LaserActivatable:
+			i.deactivate()
+	if placingRepeater:
+		endRepeaterPlacement()
+	updateRepeaterCounter()

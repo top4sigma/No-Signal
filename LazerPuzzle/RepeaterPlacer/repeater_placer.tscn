@@ -25,13 +25,14 @@ font_size = 64
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
-[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent", "raycastParent", "placeRangeVisual", "repeaterCountLabel")]
+[node name="RepeaterPlacer" type="Node2D" unique_id=723514083 node_paths=PackedStringArray("outlineNode", "mouseFollowParent", "raycastParent", "placeRangeVisual", "repeaterCountLabel", "tintRect")]
 script = ExtResource("1_w536r")
 outlineNode = NodePath("MouseFollowParent/RepeaterOutline")
 mouseFollowParent = NodePath("MouseFollowParent")
 raycastParent = NodePath("MouseFollowParent/Raycasts")
 placeRangeVisual = NodePath("RepeaterPlaceRangeVisual")
 repeaterCountLabel = NodePath("RepeaterCountUi/RepeaterCountNumber")
+tintRect = NodePath("TintRect")
 repeaterOffset = Vector2(-20.5, -10.5)
 bottomPos = Vector2(-20.5, -52)
 
@@ -105,6 +106,7 @@ grow_vertical = 2
 texture = ExtResource("3_w776x")
 
 [node name="RepeaterCountUi" type="CanvasLayer" parent="." unique_id=1022819990]
+layer = 0
 
 [node name="RepeaterCountVisual" type="TextureRect" parent="RepeaterCountUi" unique_id=2091954059]
 material = SubResource("ShaderMaterial_uxurc")
@@ -123,3 +125,10 @@ offset_right = 203.0
 offset_bottom = 86.0
 text = "2/10"
 label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="TintRect" type="ColorRect" parent="." unique_id=1633254020]
+visible = false
+z_index = 5
+offset_right = 1162.0
+offset_bottom = 662.0
+color = Color(0, 0, 0, 0.5882353)

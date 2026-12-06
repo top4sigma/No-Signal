@@ -9,8 +9,10 @@ class_name Laser
 @onready var end_particles: CPUParticles2D = $LaserEnd/EndParticles
 @export var laserChanel = 0
 
+var level:LaserLevel
+
 var target: Node2D
-var enabled = true
+var enabled = false
 var objColliding: Node2D      # node the array is currently touching
 
 # Called when the node enters the scene tree for the first time.
@@ -34,7 +36,6 @@ func updateLaserRotation():
 			var mult = Vector2(cos(target.texture.rotation),sin(target.texture.rotation))
 			var off = target.rayColliderOffset
 			var finalOff = Vector2(off.x * mult.x - off.y * mult.y,off.x * mult.y + off.y * mult.x)
-			$targetVis.global_position = target.global_position + finalOff
 			global_rotation = global_position.angle_to_point(target.global_position + finalOff)
 		else:
 			global_rotation = global_position.angle_to_point(target.global_position)
