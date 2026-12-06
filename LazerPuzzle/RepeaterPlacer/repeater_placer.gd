@@ -15,6 +15,7 @@ class_name RepeaterPlacer
 @export var placeRangeVisual:TextureRect
 @export var repeaterCountLabel:Label
 @export var tintRect:ColorRect
+@export var repeaterCountUI:CanvasLayer
 
 @export_group("Visuals")
 @export var repeaterSprite:CompressedTexture2D

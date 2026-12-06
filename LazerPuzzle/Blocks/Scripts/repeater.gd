@@ -132,7 +132,7 @@ func updateOutline():
 			highlighted = false
 			texture.material.set_shader_parameter("enabled",false)
 	else:
-		if mouseOver and repeaterPlacer.player.position.distance_to(position) < repeaterPlacer.placeRange:
+		if mouseOver and repeaterPlacer.player.position.distance_to(global_position) < repeaterPlacer.placeRange:
 			highlighted = true
 			texture.material.set_shader_parameter("enabled",true)
 			texture.material.set_shader_parameter("color",Color.RED)

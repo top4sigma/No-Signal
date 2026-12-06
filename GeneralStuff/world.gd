@@ -10,11 +10,16 @@ func _ready() -> void:
 		if i is LevelHolder:
 			i.player = player
 			levels.append(i)
-			i.loadLevel()
+	
 	spawnLevel.loadLevel()
 	respawnPlayer(spawnLevel.getPlayerSpawn())
-
-
+	
+	for i in get_children():
+		if i is LevelHolder:
+			if not i == spawnLevel:
+				i.loadLevel()
+				await get_tree().process_frame
+				i.freezeLevel()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

@@ -24,7 +24,7 @@ pivot_offset = Vector2(1675, 228)
 maxRepeaters = 2
 
 [node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("4_lwjlj")]
-position = Vector2(575, 654.00006)
+position = Vector2(575.00006, 646.00006)
 scale = Vector2(9, 0.815)
 
 [node name="EnvBox2" parent="." unique_id=1525791885 instance=ExtResource("4_lwjlj")]

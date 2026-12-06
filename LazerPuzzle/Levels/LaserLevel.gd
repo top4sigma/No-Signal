@@ -60,10 +60,12 @@ func cleanArrayForFreedInstances(array:Array[Laser]):
 func extraFreezeFunctionality():
 	super.extraFreezeFunctionality()
 	repeaterPlacer.visible = false
+	repeaterPlacer.repeaterCountUI.visible = false
 
 func extraUnfreezeFunctionality():
 	super.extraUnfreezeFunctionality()
 	repeaterPlacer.visible = true
+	repeaterPlacer.repeaterCountUI.visible = true
 
 func setupWithoutHolder():
 	super.setupWithoutHolder()

@@ -29,4 +29,3 @@ func _process(delta: float) -> void:
 				if new is Level:
 					new.setupWithoutHolder()
 				queue_free()
-		

@@ -40,11 +40,15 @@ func unloadLevel():
 		loaded = false
 
 func freezeLevel():
+	print("FREEZEd")
 	get_child(1).extraFreezeFunctionality()
+	print(get_child(1).process_mode)
 	get_child(1).process_mode = Node.PROCESS_MODE_DISABLED
+	print(get_child(1).process_mode)
 func unfreezeLevel():
+	print("Unfreezed?")
 	get_child(1).extraUnfreezeFunctionality()
-	get_child(1).process_mode = Node.PROCESS_MODE_PAUSABLE
+	get_child(1).process_mode = Node.PROCESS_MODE_INHERIT
 func restart():
 	if loaded:
 		var new = level.instantiate()
