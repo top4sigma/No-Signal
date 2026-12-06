@@ -117,7 +117,7 @@ func enable():
 		area_shape.disabled = false
 
 func remove():
-	LaserInfo.removeLaser(self)
+	level.removeLaser(self)
 
 	if objColliding:
 		if objColliding.is_in_group("LaserTarget"):

@@ -8,3 +8,5 @@
 level = ExtResource("2_oxc4y")
 
 [node name="CameraBoundingBox" parent="." index="0" unique_id=1268155747 instance=ExtResource("3_63vng")]
+
+[node name="TestLaserLevel" parent="." index="1" unique_id=1910349549 instance=ExtResource("2_oxc4y")]

@@ -9,10 +9,15 @@ const LASER = preload("uid://xyp2bj356dlg")
 
 @export var rayParent:Node2D
 @export var rayOffset:Vector2 = Vector2.ZERO
+@export var level:LaserLevel
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
-
+	if not level:
+		if get_parent() is LaserLevel:
+			level = get_parent()
+		else:
+			print("Level coulnt be found from a laser emitter, try manualy setting it")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -39,5 +44,5 @@ func addTarget(target):
 		rayParent.add_child(newRay)
 	else:
 		add_child(newRay)
-	
-	LaserInfo.allLasers.append(newRay)
+	newRay.level = level
+	level.allLasers.append(newRay)
