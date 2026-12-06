@@ -11,24 +11,30 @@ script = ExtResource("1_vk2jm")
 
 [node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("2_jbcbh")]
 position = Vector2(523, 659)
-scale = Vector2(24.623615, 1.0181687)
+scale = Vector2(52.858868, 1.0181687)
 
 [node name="CharacterController" parent="." unique_id=201973950 instance=ExtResource("3_1wpnh")]
 position = Vector2(446, 423)
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1330082534]
+z_index = -1
+position = Vector2(329, 556)
+scale = Vector2(9.355081, 2.5913315)
+texture = ExtResource("5_1wpnh")
+
 [node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("4_jbcbh")]
-offset_left = -887.0001
-offset_top = -186.0
-offset_right = 416.99988
-offset_bottom = 749.0
-scale = Vector2(1.0358742, 0.8860279)
+offset_left = -1423.0
+offset_top = -201.0
+offset_right = -623.0
+offset_bottom = 599.0
+scale = Vector2(2, 1)
 
 [node name="CameraBoundingBox2" parent="." unique_id=519071451 instance=ExtResource("4_jbcbh")]
 offset_left = 442.0
 offset_top = -166.0
 offset_right = 1746.0
 offset_bottom = 769.0
-scale = Vector2(1.1804502, 0.8659543)
+scale = Vector2(1.3974477, 0.8442347)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1909691372]
 position = Vector2(277, 294)
