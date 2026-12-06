@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="7_8x0j3"]
 [ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="8_mlcy2"]
 [ext_resource type="PackedScene" uid="uid://bw4nkbwsxqhdb" path="res://LazerPuzzle/Blocks/Nodes/moving_platform.tscn" id="9_br32c"]
+[ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="10_8j5eu"]
 
 [node name="TestLaserLevel" type="Node2D" unique_id=1910349549]
 script = ExtResource("1_4barh")
@@ -63,3 +64,5 @@ position = Vector2(157, 584)
 targetPos = Vector2(0, -400)
 moveFrames = 120
 sensors = [NodePath("../Sensor")]
+
+[node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("10_8j5eu")]
