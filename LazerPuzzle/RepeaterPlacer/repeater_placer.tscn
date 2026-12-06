@@ -36,6 +36,7 @@ placeRangeVisual = NodePath("RepeaterPlaceRangeVisual")
 repeaterCountLabel = NodePath("RepeaterCountUi/RepeaterCountNumber")
 tintRect = NodePath("TintRect")
 repeaterCountUI = NodePath("RepeaterCountUi")
+repeaterSprite = ExtResource("2_qhr66")
 repeaterOffset = Vector2(-20.5, -10.5)
 bottomPos = Vector2(-20.5, -52)
 
