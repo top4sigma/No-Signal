@@ -51,6 +51,11 @@ var jumping: bool = false
 @export var jumpAnimation: SpriteFrames      # animation for beginning half of player jumping
 var facing: float = 1.0
 
+#	------------------------------ Sounds ------------------------------
+@export_group("sounds")
+@onready var soundPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@export var walkSound: AudioStream
+
 func _ready() -> void:
 	respawnPoint = position
 
@@ -224,6 +229,8 @@ func handleAnimations() -> void:
 		push_warning("handleAnimations: animation resource is null! walking=%s" % walking)
 		return
 
+	# ------------------------------ player sound handling
+	handleSounds()
 
 	if animatedSprite.sprite_frames != desired:
 		animatedSprite.sprite_frames = desired
@@ -232,8 +239,6 @@ func handleAnimations() -> void:
 			animatedSprite.play(names[0])
 		else:
 			push_warning("handleAnimations: SpriteFrames has NO animations!")
-	elif not animatedSprite.is_playing() and not animatedSprite.frame and false:
-		pass
 	elif not animatedSprite.is_playing():
 		var current: StringName = animatedSprite.animation
 		if animatedSprite.frame < animatedSprite.sprite_frames.get_frame_count(current) - 1 \
@@ -241,3 +246,19 @@ func handleAnimations() -> void:
 			animatedSprite.play()
 
 	animatedSprite.flip_h = facing < 0
+
+func handleSounds() -> void:
+	#if walking && is_on_floor():
+		#if soundPlayer.stream != walkSound:
+			#soundPlayer.stream = walkSound
+		#if not soundPlayer.playing:
+			#soundPlayer.play()
+	#else:
+		#soundPlayer.stop()
+	
+	print(soundPlayer.playing)
+	if !soundPlayer.playing:
+		soundPlayer.play()
+		
+	if !walking || !is_on_floor():
+		soundPlayer.stop()
