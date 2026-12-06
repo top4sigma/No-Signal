@@ -104,17 +104,10 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_w776x")
 
-[node name="RepeaterCountUi" type="Control" parent="." unique_id=2140952939]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 6.0
-offset_top = 10.0
-offset_right = 46.0
-offset_bottom = 50.0
+[node name="RepeaterCountUi" type="CanvasLayer" parent="." unique_id=1022819990]
 
 [node name="RepeaterCountVisual" type="TextureRect" parent="RepeaterCountUi" unique_id=2091954059]
 material = SubResource("ShaderMaterial_uxurc")
-layout_mode = 0
 offset_left = 11.0
 offset_top = 7.0
 offset_right = 93.0
@@ -124,7 +117,6 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="RepeaterCountNumber" type="Label" parent="RepeaterCountUi" unique_id=259637518]
-layout_mode = 0
 offset_left = 103.0
 offset_top = 27.0
 offset_right = 203.0

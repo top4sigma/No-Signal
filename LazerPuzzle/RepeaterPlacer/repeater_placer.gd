@@ -25,6 +25,9 @@ var repeaterTargets:Array[Node2D]
 
 const REPEATER = preload("uid://cwetnd7s2bgnt")
 
+var placingRepeater:bool = false
+var placingPosition:Vector2
+
 #How many repeaters the player placed
 var repeatersPlaced = 0
 
@@ -46,6 +49,10 @@ func _ready() -> void:
 		
 		createRangeVisual()
 		updateRepeaterCounter()
+		
+	for i in level.get_children():
+			if i is Repeater:
+				i.repeaterPlacer = self
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -59,12 +66,13 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("PlaceRepeater"):
 		var canPlaceRepeater = true
 		for i in level.get_children():
-			if (i is Repeater) and i.mouseOver:
+			if (i is Repeater) and i.mouseOver and placingRepeater:
 				canPlaceRepeater = false
 				targetPressed(i)
 				break
 		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters:
-			placeRepeater(repeaterTargets)
+			placingRepeater = true
+			placingPosition = outlineNode.global_position
 	
 	#Deleting functionality
 	if Input.is_action_just_pressed("RemoveRepeater"):
@@ -74,6 +82,18 @@ func _process(delta: float) -> void:
 					repeatersPlaced -= 1
 					i.delete()
 					updateRepeaterCounter()
+	
+	if Input.is_action_just_pressed("FinalizeRepeaterPlacement") and placingRepeater:
+		placeRepeater(repeaterTargets,placingPosition)
+		placingRepeater = false
+		repeaterTargets.clear()
+	
+	if Input.is_action_just_pressed("Cancel"):
+		placingRepeater = false
+		for i in level.get_children():
+			if i is Repeater:
+				i.deselect()
+				i.updateOutline()
 	
 	updateRepeaterRotAndPos()
 	updateRepeaterSprite()
@@ -91,13 +111,14 @@ func targetPressed(target:Node2D):
 
 # places a repeater at the mouses position and resets the selected targets
 # ps- if the repeater emits its own laser without being powered
-func placeRepeater(targets,ps:bool = false):
+func placeRepeater(targets:Array,position:Vector2,ps:bool = false):
 	repeatersPlaced += 1
 	updateRepeaterCounter()
 	var newRepeater:= REPEATER.instantiate()
-	newRepeater.position = outlineNode.global_position
+	newRepeater.position = position
 	newRepeater.texture.rotation = outlineNode.rotation
 	newRepeater.powerSource = ps
+	newRepeater.repeaterPlacer = self
 	var closestCollider:Node2D = findClosestCollider()
 	if closestCollider and closestCollider.get_parent() is MovingPlatform:
 

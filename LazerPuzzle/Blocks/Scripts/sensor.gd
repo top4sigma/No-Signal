@@ -47,3 +47,7 @@ func scaleDown():
 	for i in selectedLerpFrames:
 		textureParent.scale = Vector2(lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)),lerpf(selectedScale,1,i/(selectedLerpFrames * 1.0)))
 		await get_tree().process_frame
+
+func updateOutline():
+	super.updateOutline()
+	hoverStateChanged.emit()

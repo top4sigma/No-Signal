@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dp5vqebs0bxyw"]
+
+[ext_resource type="Script" uid="uid://16j8fvvffpwe" path="res://SoundStuff/audio_area.gd" id="1_do5tf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="AudioArea" type="Area2D" unique_id=630369258]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_do5tf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=826420756]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=686827167]
+volume_db = -80.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

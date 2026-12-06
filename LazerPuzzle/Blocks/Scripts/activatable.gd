@@ -48,7 +48,7 @@ func updateHighlight():
 	if textureRect:
 		var highlight = false
 		for i in sensors:
-			if i.mouseOver:
+			if i.highlighted:
 				textureRect.material.set_shader_parameter("enabled",true)
 				highlight = true
 		if not highlight:

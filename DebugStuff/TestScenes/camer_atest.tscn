@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="3_1wpnh"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="4_jbcbh"]
 [ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="5_1wpnh"]
+[ext_resource type="PackedScene" uid="uid://dp5vqebs0bxyw" path="res://SoundStuff/audio_area.tscn" id="6_q4613"]
+[ext_resource type="AudioStream" uid="uid://dkbqrswsharpw" path="res://DebugStuff/DebugAssets/wind-sound-fx.mp3" id="7_ktk4o"]
 
 [node name="CameraTest" type="Node2D" unique_id=1910349549]
 script = ExtResource("1_vk2jm")
@@ -40,3 +42,8 @@ scale = Vector2(1.3974477, 0.8442347)
 position = Vector2(277, 294)
 scale = Vector2(26.839994, 1)
 texture = ExtResource("5_1wpnh")
+
+[node name="AudioArea" parent="." unique_id=630369258 instance=ExtResource("6_q4613")]
+position = Vector2(1721, 460)
+scale = Vector2(52.113567, 14.218785)
+stream = ExtResource("7_ktk4o")

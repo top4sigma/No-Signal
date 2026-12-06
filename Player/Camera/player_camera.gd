@@ -9,6 +9,8 @@ var currentBox:CameraBoundingBox = null             #the current bounding box th
 
 @export var levelClampStrength :int = 50
 @export var cam:Camera2D
+
+@export var resolution: Vector2 = Vector2(1152,648)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	cam.position = global_position
@@ -34,11 +36,11 @@ func clampCam():
 		cam.position = cam.position.move_toward(playerClampTargetPos,levelClampStrength)
 	elif false:
 		if (!camOnEdgeX()):
-			cam.position.x = cam.position.move_toward(playerClampTargetPos,levelClampStrength).x
+			cam.position.x = cam.position.move_toward(playerClampTargetPos,levelClampStrength).x 
 		if (!camOnEdgeY()):
 			cam.position.y = cam.position.move_toward(playerClampTargetPos,levelClampStrength).y
 	if currentBox:
-		var targetPos :Vector2 = cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2) #Clamps to bounding box
+		var targetPos :Vector2 = cam.position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2) #Clamps to bounding box
 		cam.position = cam.position.move_toward(targetPos,levelClampStrength)
 func moveCam():
 	var moveSpeed = min(positionSmoothingSpeed + (positionSmoothingSpeed * (pow(positionSmoothingMult, cam.position.distance_to(global_position)))),camSmoothingSpeedCap)
@@ -59,21 +61,21 @@ func findCurrentBox():
 	return null
 func camOnEdge() -> bool:
 	if currentBox:
-		return cam.position != cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2)
+		return cam.position != cam.position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2)
 	return false
 func camOnEdgeX() -> bool:
 	if currentBox:
-		return cam.position.x != cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2).x
+		return cam.position.x != cam.position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2).x
 	return false
 func camOnEdgeY() -> bool:
 	if currentBox:
-		return cam.position.y != cam.position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2).y
+		return cam.position.y != cam.position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2).y
 	return false
 func playerOnEdgeX() -> bool:
 	if currentBox:
-		return global_position.x != global_position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2).x
+		return global_position.x != global_position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2).x
 	return false
 func playerOnEdgeY() -> bool:
 	if currentBox:
-		return global_position.y != global_position.clamp(currentBox.global_position + Vector2(get_window().size) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(get_window().size) / 2).y
+		return global_position.y != global_position.clamp(currentBox.global_position + Vector2(resolution) / 2,currentBox.global_position + (currentBox.size * currentBox.scale) - Vector2(resolution) / 2).y
 	return false

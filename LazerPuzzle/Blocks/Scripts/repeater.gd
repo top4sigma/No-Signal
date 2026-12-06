@@ -20,6 +20,9 @@ var selected = false
 @export var rayColliderOffset = Vector2.ZERO
 const OUTLINE := preload("uid://g8sxavjnyinm")
 
+var repeaterPlacer:RepeaterPlacer
+var highlighted:bool = false
+
 #if on a moving platform, "platform" will store a refrence to it
 @export var platform:MovingPlatform
 
@@ -115,16 +118,24 @@ func deselect():
 		updateOutline()
 		#scaleDown()
 func updateOutline():
-	if mouseOver:
-		texture.material.set_shader_parameter("enabled",true)
-		texture.material.set_shader_parameter("color",Color.WHITE)
-		if selected:
+	if repeaterPlacer.placingRepeater:
+		if mouseOver:
+			if selected:
+				texture.material.set_shader_parameter("enabled",true)
+				texture.material.set_shader_parameter("color",Color.GRAY)
+			else:
+				texture.material.set_shader_parameter("enabled",true)
+				texture.material.set_shader_parameter("color",Color.WHITE)
+			highlighted = true
+		elif selected:
+			highlighted = false
 			texture.material.set_shader_parameter("enabled",true)
-			texture.material.set_shader_parameter("color",Color.GRAY)
-	elif selected:
-		texture.material.set_shader_parameter("enabled",true)
-		texture.material.set_shader_parameter("color",Color.BLACK)
+			texture.material.set_shader_parameter("color",Color.BLACK)
+		else:
+			highlighted = false
+			texture.material.set_shader_parameter("enabled",false)
 	else:
+		highlighted = false
 		texture.material.set_shader_parameter("enabled",false)
 func scaleUp():
 	for i in selectedLerpFrames:

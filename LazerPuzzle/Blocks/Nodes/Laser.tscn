@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://xyp2bj356dlg"]
 
 [ext_resource type="Script" uid="uid://bxl2rn2x0rjo0" path="res://LazerPuzzle/Blocks/Scripts/laser.gd" id="1_ejyb8"]
-[ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="2_opo2a"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_opo2a"]
 b = Vector2(2000, 0)
@@ -58,7 +57,3 @@ damping_max = 10.0
 scale_amount_max = 6.51
 scale_amount_curve = SubResource("Curve_g4v7s")
 color_ramp = SubResource("Gradient_ejyb8")
-
-[node name="targetVis" type="Sprite2D" parent="." unique_id=1048998877]
-scale = Vector2(0.060094792, 0.060094792)
-texture = ExtResource("2_opo2a")
