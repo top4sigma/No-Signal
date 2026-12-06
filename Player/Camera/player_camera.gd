@@ -18,9 +18,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
-	clampCam()
 	moveCam()
+	clampCam()
 	handleLevelSwitching()
 
 func handleLevelSwitching():
@@ -45,9 +44,9 @@ func moveCam():
 	var moveSpeed = min(positionSmoothingSpeed + (positionSmoothingSpeed * (pow(positionSmoothingMult, cam.position.distance_to(global_position)))),camSmoothingSpeedCap)
 	var moveMult = Vector2(abs(cam.position.x - global_position.x),abs(cam.position.y - global_position.y)).normalized()
 	var camDeactivation: Vector2 = Vector2(1,1) #Multiplied by the move speed so of the x or y is at zero, the cam wont move in that dir
-	if playerOnEdgeX():
+	if camOnEdgeX():
 		camDeactivation.x = 0
-	if playerOnEdgeY():
+	if camOnEdgeY():
 		camDeactivation.y = 0
 	cam.position = Vector2(move_toward(cam.position.x,global_position.x,moveSpeed * moveMult.x * camDeactivation.x),move_toward(cam.position.y,global_position.y,moveSpeed * moveMult.y * camDeactivation.y))
 

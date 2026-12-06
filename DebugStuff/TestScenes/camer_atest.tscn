@@ -23,10 +23,10 @@ scale = Vector2(9.355081, 2.5913315)
 texture = ExtResource("5_1wpnh")
 
 [node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("4_jbcbh")]
-offset_left = -1423.0
-offset_top = -201.0
-offset_right = -623.0
-offset_bottom = 599.0
+offset_left = -1140.0
+offset_top = -206.0
+offset_right = -340.0
+offset_bottom = 594.0
 scale = Vector2(2, 1)
 
 [node name="CameraBoundingBox2" parent="." unique_id=519071451 instance=ExtResource("4_jbcbh")]
