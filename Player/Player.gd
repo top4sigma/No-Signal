@@ -29,6 +29,7 @@ var respawnPoint: Vector2
 @export var maxSpeed: float                  # Fraction of the distance to target speed covered per second while moving on the ground
 @export var groundAccel: float               # Fraction of the distance to target speed covered per second while moving in air
 @export var airAccel: float
+var wasOnFloor: bool = true
 
 @export_group("Jump")
 @export var minJump: float = 10                      # Shortest Jump
@@ -50,17 +51,49 @@ var jumping: bool = false
 @export var walkAnimation: SpriteFrames      # animation for player walking state
 @export var jumpAnimation: SpriteFrames      # animation for beginning half of player jumping
 var facing: float = 1.0
+var _forceAnimRestart: bool = false
 
 #	------------------------------ Sounds ------------------------------
 @export_group("sounds")
 @onready var soundPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
-@export var walkSound: AudioStream
+@export_dir var stoneWalkDir: String  # directory for stone walking sounds
+@export var jumpSound: AudioStream
+var stoneWalkSounds: Array[AudioStream] = []
+var walkFrameCounter: int = 0
+const WALK_SOUND_INTERVAL: int = 30
 
 func _ready() -> void:
 	respawnPoint = position
+	load_stone_walk_sounds()
+
+
+func load_stone_walk_sounds() -> void:
+	stoneWalkSounds.clear()
+	if stoneWalkDir == "" or not DirAccess.dir_exists_absolute(stoneWalkDir):
+		push_warning("stoneWalkDir is empty or doesn't exist: %s" % stoneWalkDir)
+		return
+
+	var dir := DirAccess.open(stoneWalkDir)
+	if dir:
+		dir.list_dir_begin()
+		var file_name: String = dir.get_next()
+		while file_name != "":
+			if not dir.current_is_dir() and (file_name.ends_with(".ogg") or file_name.ends_with(".wav") or file_name.ends_with(".mp3")):
+				var full_path: String = stoneWalkDir.path_join(file_name)
+				var sound: AudioStream = load(full_path)
+				if sound:
+					stoneWalkSounds.append(sound)
+			file_name = dir.get_next()
+		dir.list_dir_end()
+
+	if stoneWalkSounds.is_empty():
+		push_warning("No valid audio files found in stoneWalkDir: %s" % stoneWalkDir)
 
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("DIE"):
+		respawn()
+
 	applyGravity(delta)
 	handleJumpLogic(delta)
 
@@ -74,6 +107,7 @@ func _physics_process(delta: float) -> void:
 
 func jump():
 	velocity.y = -minJump
+	_forceAnimRestart = true
 
 
 func applyGravity(delta: float):
@@ -132,7 +166,7 @@ func handleMovement(direction: float, delta: float) -> void:
 	velocity.x = lerpf(velocity.x, target, 1.0 - exp(-rate * delta))
 
 
-func restart():
+func respawn():
 	position = respawnPoint
 
 
@@ -236,6 +270,11 @@ func handleAnimations() -> void:
 			animatedSprite.play(names[0])
 		else:
 			push_warning("handleAnimations: SpriteFrames has NO animations!")
+	elif _forceAnimRestart:
+		_forceAnimRestart = false
+		var names := animatedSprite.sprite_frames.get_animation_names()
+		if names.size() > 0:
+			animatedSprite.play(names[0])
 	elif not animatedSprite.is_playing():
 		var current: StringName = animatedSprite.animation
 		if animatedSprite.frame < animatedSprite.sprite_frames.get_frame_count(current) - 1 \
@@ -245,8 +284,35 @@ func handleAnimations() -> void:
 	animatedSprite.flip_h = facing < 0
 
 func handleSounds() -> void:
-	if !soundPlayer.playing:
-		soundPlayer.play()
-		
-	if !walking || !is_on_floor():
-		soundPlayer.stop()
+	handleJumpSound()
+
+	if walking && is_on_floor() && !stoneWalkSounds.is_empty():
+		walkFrameCounter += 1
+		if walkFrameCounter >= WALK_SOUND_INTERVAL:
+			walkFrameCounter = 0
+			var random_sound: AudioStream = stoneWalkSounds.pick_random()
+			soundPlayer.stream = random_sound
+			soundPlayer.play()
+	else:
+		walkFrameCounter = 0
+		if soundPlayer.playing and soundPlayer.stream != jumpSound and soundPlayer.stream not in stoneWalkSounds:
+			soundPlayer.stop()
+
+
+func handleJumpSound() -> void:
+	var onFloor: bool = is_on_floor()
+
+	# detect jumping
+	if wasOnFloor and not onFloor and velocity.y < 0:
+		if jumpSound:
+			soundPlayer.stream = jumpSound
+			soundPlayer.play()
+	
+	# detect landing
+	if not wasOnFloor and onFloor:
+		if !stoneWalkSounds.is_empty():
+			var random_sound: AudioStream = stoneWalkSounds.pick_random()
+			soundPlayer.stream = random_sound
+			soundPlayer.play()
+
+	wasOnFloor = onFloor
