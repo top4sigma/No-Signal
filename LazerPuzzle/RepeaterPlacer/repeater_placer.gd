@@ -156,7 +156,7 @@ func updateRepeaterSprite():
 	else:
 		mouseFollowParent.visible = true
 		outlineNode.modulate.a = 0.5
-		tintRect.position = get_viewport().get_camera_2d().position - (tintRect.size / 2)
+		tintRect.global_position = get_viewport().get_camera_2d().position - (tintRect.size / 2)
 
 func updateRepeaterRotAndPos():
 	if not placingRepeater:

@@ -10,7 +10,7 @@ var loadedLevel
 
 var loaded:bool = false
 
-
+var current = false
 
 var player:Player
 # Called when the node enters the scene tree for the first time.
@@ -40,17 +40,15 @@ func unloadLevel():
 		loaded = false
 
 func freezeLevel():
-	print("FREEZEd")
+	current = false
 	get_child(1).extraFreezeFunctionality()
-	print(get_child(1).process_mode)
 	get_child(1).process_mode = Node.PROCESS_MODE_DISABLED
-	print(get_child(1).process_mode)
 func unfreezeLevel():
-	print("Unfreezed?")
+	current = true
 	get_child(1).extraUnfreezeFunctionality()
 	get_child(1).process_mode = Node.PROCESS_MODE_INHERIT
 func restart():
-	if loaded:
+	if current:
 		var new = level.instantiate()
 		new.player = player
 		get_child(1).queue_free()

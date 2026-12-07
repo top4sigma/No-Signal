@@ -12,6 +12,7 @@ func _ready() -> void:
 			levels.append(i)
 	
 	spawnLevel.loadLevel()
+	spawnLevel.current = true
 	respawnPlayer(spawnLevel.getPlayerSpawn())
 	
 	for i in get_children():

@@ -33,6 +33,7 @@ collide_with_areas = true
 
 [node name="AreaShape" type="CollisionShape2D" parent="Area" unique_id=1208042096]
 shape = SubResource("SegmentShape2D_opo2a")
+disabled = true
 
 [node name="Line" type="Line2D" parent="." unique_id=1729203267]
 position = Vector2(0, 1)

@@ -137,12 +137,21 @@ text = "2/10"
 label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="TintRect" type="ColorRect" parent="." unique_id=1633254020]
-visible = false
 z_index = 4
 offset_right = 1162.0
 offset_bottom = 662.0
 mouse_filter = 1
 color = Color(0, 0, 0, 0.5882353)
+
+[node name="Label" type="Label" parent="TintRect" unique_id=1294593335]
+modulate = Color(1, 1, 1, 0.5764706)
+layout_mode = 0
+offset_left = 980.0
+offset_top = 556.0
+offset_right = 1146.0
+offset_bottom = 644.0
+theme_override_font_sizes/font_size = 64
+text = "Enter"
 
 [connection signal="body_entered" from="MouseFollowParent/RepeaterOutline/PlacementGroundCheck" to="." method="groundCheckEntered"]
 [connection signal="body_exited" from="MouseFollowParent/RepeaterOutline/PlacementGroundCheck" to="." method="groundCheckExited"]

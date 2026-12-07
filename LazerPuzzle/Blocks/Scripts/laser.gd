@@ -48,7 +48,7 @@ func updateTargetPowerdness():
 						objColliding.rayStoppedColliding(self)
 				objColliding = ray.get_collider().get_parent().get_parent()
 				if target:
-					if objColliding == target:
+					if objColliding == target or objColliding.is_in_group("LaserTarget"):
 						objColliding.rayStartedColliding(self)
 				else:
 					if objColliding.is_in_group("LaserTarget"):
@@ -108,7 +108,7 @@ func enable():
 
 		if objColliding:
 			if target:
-				if objColliding == target:
+				if objColliding == target or objColliding.is_in_group("LaserTarget"):
 					objColliding.rayStartedColliding(self)
 			else:
 				if objColliding.is_in_group("LaserTarget"):

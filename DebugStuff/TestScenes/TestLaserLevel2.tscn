@@ -28,8 +28,24 @@ position = Vector2(575.00006, 646.00006)
 scale = Vector2(9, 0.815)
 
 [node name="EnvBox2" parent="." unique_id=1525791885 instance=ExtResource("4_lwjlj")]
-position = Vector2(702, 335)
-scale = Vector2(7, 0.25)
+position = Vector2(702.00006, 314)
+scale = Vector2(7, 1.8099989)
+
+[node name="EnvBox3" parent="." unique_id=603573367 instance=ExtResource("4_lwjlj")]
+position = Vector2(1144.0001, 48)
+scale = Vector2(0.12413582, 0.74565995)
+
+[node name="EnvBox4" parent="." unique_id=375251729 instance=ExtResource("4_lwjlj")]
+position = Vector2(1147.0001, 514)
+scale = Vector2(0.083, 1.3)
+
+[node name="EnvBox5" parent="." unique_id=293775695 instance=ExtResource("4_lwjlj")]
+position = Vector2(6.9999995, 305)
+scale = Vector2(0.083, 4.748)
+
+[node name="EnvBox6" parent="." unique_id=912643141 instance=ExtResource("4_lwjlj")]
+position = Vector2(574, 12)
+scale = Vector2(8.873055, 0.195674)
 
 [node name="LaserBlock" parent="." unique_id=675301806 instance=ExtResource("6_vtyqo")]
 position = Vector2(52, 552)
@@ -40,28 +56,29 @@ rotation = 1.2818301
 laserChanel = 1
 
 [node name="Sensor" parent="." unique_id=894706350 instance=ExtResource("7_8x0j3")]
-position = Vector2(1126, 543)
+position = Vector2(1135, 568)
 
 [node name="Sensor2" parent="." unique_id=1287500763 instance=ExtResource("7_8x0j3")]
-position = Vector2(1137, 138)
+position = Vector2(1132, 44)
 inputColor = 1
 laserChanel = 1
 
 [node name="Door" parent="." unique_id=942876811 node_paths=PackedStringArray("sensors") instance=ExtResource("8_mlcy2")]
-position = Vector2(694, 547)
+position = Vector2(696, 564)
+scale = Vector2(1, 0.56)
 sensors = [NodePath("../Sensor")]
 flipActivation = true
 
 [node name="Door2" parent="." unique_id=294072255 node_paths=PackedStringArray("sensors") instance=ExtResource("8_mlcy2")]
-position = Vector2(1123, 242)
+position = Vector2(1152, 144)
 sensors = [NodePath("../Sensor2")]
 flipActivation = true
 
 [node name="MovingPlatform" parent="." unique_id=1261715721 node_paths=PackedStringArray("sensors") instance=ExtResource("9_br32c")]
 position = Vector2(157, 584)
 targetPos = Vector2(0, -400)
-moveFrames = 120
+moveFrames = 240
 sensors = [NodePath("../Sensor")]
 
 [node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("10_8j5eu")]
-position = Vector2(310, 437)
+position = Vector2(293, 512)

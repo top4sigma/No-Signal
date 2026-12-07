@@ -2,7 +2,7 @@
 extends Node2D
 
 @export var scenes:Array[PackedScene]
-@onready var button_container: VBoxContainer = $Control/VBoxContainer
+@onready var button_container: VBoxContainer = $Control/VScrollBar/VBoxContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

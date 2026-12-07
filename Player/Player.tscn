@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d28rmbhohgqji" path="res://Player/Camera/player_camera.tscn" id="4_ddoul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edg1g"]
-size = Vector2(64, 136)
+size = Vector2(24, 74)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2m5a4"]
 radius = 32.0
@@ -40,6 +40,7 @@ position = Vector2(0, 36)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneralArea" unique_id=893158040]
+position = Vector2(0, -36)
 shape = SubResource("CircleShape2D_2m5a4")
 
 [node name="Control" type="Control" parent="." unique_id=222953049]
@@ -58,8 +59,7 @@ offset_bottom = -37.0
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1515969113]
-position = Vector2(0, -27)
-scale = Vector2(2, 2)
+position = Vector2(1, -9)
 sprite_frames = ExtResource("2_q3lat")
 frame_progress = 0.19235384
 

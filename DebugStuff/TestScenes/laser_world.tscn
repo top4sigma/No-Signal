@@ -3,13 +3,19 @@
 [ext_resource type="PackedScene" uid="uid://00axinnlpttg" path="res://GeneralStuff/world.tscn" id="1_fouft"]
 [ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="2_jabmo"]
 [ext_resource type="PackedScene" uid="uid://cnyxd4dwcfewg" path="res://GeneralStuff/Level/level_holder.tscn" id="3_jabmo"]
+[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://DebugStuff/TestScenes/LL3.tscn" id="4_idfi7"]
+[ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="5_bv4px"]
 
 [node name="LaserWorld" unique_id=1915655582 node_paths=PackedStringArray("spawnLevel") instance=ExtResource("1_fouft")]
 spawnLevel = NodePath("LevelHolder")
 
 [node name="LevelHolder" parent="." index="1" unique_id=340135677 instance=ExtResource("2_jabmo")]
 
-[node name="LevelHolder2" parent="." index="2" unique_id=84300054 instance=ExtResource("2_jabmo")]
-position = Vector2(1151, 1)
+[node name="LevelHolder3" parent="." index="2" unique_id=1909236359 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(1148, -343)
+level = ExtResource("4_idfi7")
+boundBox = NodePath("CameraBoundingBox")
 
-[node name="LevelHolder3" parent="." index="3" unique_id=1948814122 instance=ExtResource("3_jabmo")]
+[node name="CameraBoundingBox" parent="LevelHolder3" index="0" unique_id=1268155747 instance=ExtResource("5_bv4px")]
+
+[node name="LL3" parent="LevelHolder3" index="1" unique_id=1910349549 instance=ExtResource("4_idfi7")]
