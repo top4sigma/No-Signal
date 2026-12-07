@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://d2hvjaiuy2gao" path="res://DebugStuff/TestSceneLoader/test_scene_loader.gd" id="1_7y47m"]
 [ext_resource type="PackedScene" uid="uid://bk7mnbuuq17de" path="res://DebugStuff/TestScenes/TestLevel.tscn" id="2_2j4pk"]
 [ext_resource type="PackedScene" uid="uid://mm3ev2oqfpj3" path="res://DebugStuff/TestScenes/TestLaserLevel.tscn" id="3_yjtye"]
-[ext_resource type="PackedScene" uid="uid://by2kjrrm7vk7f" path="res://DebugStuff/TestScenes/TestLaserLevel2.tscn" id="4_t8ksd"]
+[ext_resource type="PackedScene" uid="uid://by2kjrrm7vk7f" path="res://LazerPuzzle/Levels/LevelNodes/LL5.tscn" id="4_t8ksd"]
 [ext_resource type="PackedScene" uid="uid://dxx8qmqpegmnd" path="res://DebugStuff/TestScenes/camer_atest.tscn" id="5_6ev53"]
 [ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="6_et5rg"]
 [ext_resource type="PackedScene" uid="uid://b6ulj5clr2lji" path="res://DebugStuff/TestScenes/laser_world.tscn" id="7_5wchp"]
 [ext_resource type="PackedScene" uid="uid://b0vnwh4sackge" path="res://LazerPuzzle/Levels/DefaultLevel/DefaultLaserLevel.tscn" id="8_6e3pq"]
-[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://DebugStuff/TestScenes/LL3.tscn" id="9_yjtye"]
+[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://LazerPuzzle/Levels/LevelNodes/LL6.tscn" id="9_yjtye"]
 
 [node name="TestSceneLoader" type="Node2D" unique_id=1921066398]
 script = ExtResource("1_7y47m")

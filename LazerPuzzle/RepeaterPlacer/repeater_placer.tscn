@@ -137,6 +137,7 @@ text = "2/10"
 label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="TintRect" type="ColorRect" parent="." unique_id=1633254020]
+visible = false
 z_index = 4
 offset_right = 1162.0
 offset_bottom = 662.0
@@ -145,6 +146,7 @@ color = Color(0, 0, 0, 0.5882353)
 
 [node name="Label" type="Label" parent="TintRect" unique_id=1294593335]
 modulate = Color(1, 1, 1, 0.5764706)
+z_index = 3
 layout_mode = 0
 offset_left = 980.0
 offset_top = 556.0

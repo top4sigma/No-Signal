@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c536fo7w4xbje"]
+
+[ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_wph4u"]
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="2_vvk87"]
+[ext_resource type="PackedScene" uid="uid://kmdcjg35plpg" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.tscn" id="3_fq0e5"]
+[ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="4_hj1ck"]
+[ext_resource type="PackedScene" uid="uid://dfdify5elsk4h" path="res://Player/SpawnPoint.tscn" id="5_m7rrd"]
+[ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="6_vvk87"]
+[ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="7_m7rrd"]
+[ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="8_74qt4"]
+[ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="9_l74rs"]
+
+[node name="DefaultLaserLevel" type="Node2D" unique_id=1910349549 node_paths=PackedStringArray("playerSpawnPoint")]
+script = ExtResource("1_wph4u")
+playerSpawnPoint = NodePath("PlayerSpawnPoint")
+
+[node name="IdkWtfIWasDoing" parent="." unique_id=710249352 instance=ExtResource("2_vvk87")]
+modulate = Color(0.66109896, 0.66109896, 0.6610989, 1)
+offset_right = 1152.0
+offset_bottom = 648.0
+pivot_offset = Vector2(1675, 228)
+metadata/_edit_use_anchors_ = true
+
+[node name="RepeaterPlacer" parent="." unique_id=723514083 instance=ExtResource("3_fq0e5")]
+maxRepeaters = 1
+
+[node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("4_hj1ck")]
+position = Vector2(575.00006, 646.00006)
+scale = Vector2(9, 0.815)
+
+[node name="EnvBox2" parent="." unique_id=1300844080 instance=ExtResource("4_hj1ck")]
+position = Vector2(576, 52.000004)
+scale = Vector2(9, 0.815)
+
+[node name="EnvBox3" parent="." unique_id=1040141360 instance=ExtResource("4_hj1ck")]
+position = Vector2(39.99994, 346)
+scale = Vector2(0.64924055, 5.446375)
+
+[node name="EnvBox4" parent="." unique_id=594466192 instance=ExtResource("4_hj1ck")]
+position = Vector2(1140, 271)
+scale = Vector2(0.19650951, 3.5596528)
+
+[node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("5_m7rrd")]
+position = Vector2(862.99994, 515)
+
+[node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("6_vvk87")]
+
+[node name="Door" parent="." unique_id=942876811 node_paths=PackedStringArray("sensors") instance=ExtResource("7_m7rrd")]
+position = Vector2(1151, 547)
+sensors = [NodePath("../Sensor")]
+
+[node name="Sensor" parent="." unique_id=894706350 instance=ExtResource("8_74qt4")]
+position = Vector2(1128, 469)
+
+[node name="LaserBlock" parent="." unique_id=675301806 instance=ExtResource("9_l74rs")]
+position = Vector2(753, 553)

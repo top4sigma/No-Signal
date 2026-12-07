@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://7l7wmvm8ym7i"]
+
+[ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_oh3in"]
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="2_1042n"]
+[ext_resource type="PackedScene" uid="uid://kmdcjg35plpg" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.tscn" id="3_732d1"]
+[ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="4_lrfo7"]
+[ext_resource type="PackedScene" uid="uid://dfdify5elsk4h" path="res://Player/SpawnPoint.tscn" id="5_4nh4q"]
+[ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="6_lrfo7"]
+[ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="7_4nh4q"]
+[ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="8_ty0dc"]
+
+[node name="DefaultLaserLevel" type="Node2D" unique_id=1910349549 node_paths=PackedStringArray("playerSpawnPoint")]
+script = ExtResource("1_oh3in")
+playerSpawnPoint = NodePath("PlayerSpawnPoint")
+
+[node name="IdkWtfIWasDoing" parent="." unique_id=710249352 instance=ExtResource("2_1042n")]
+modulate = Color(0.66109896, 0.66109896, 0.6610989, 1)
+offset_right = 1152.0
+offset_bottom = 648.0
+pivot_offset = Vector2(1675, 228)
+metadata/_edit_use_anchors_ = true
+
+[node name="RepeaterPlacer" parent="." unique_id=723514083 instance=ExtResource("3_732d1")]
+maxRepeaters = 2
+
+[node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("4_lrfo7")]
+position = Vector2(575.00006, 646.00006)
+scale = Vector2(9, 0.815)
+
+[node name="EnvBox2" parent="." unique_id=362586959 instance=ExtResource("4_lrfo7")]
+position = Vector2(369.00003, 211)
+scale = Vector2(5.779, 3.3)
+
+[node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("5_4nh4q")]
+position = Vector2(201, 492.00003)
+
+[node name="Door" parent="." unique_id=942876811 node_paths=PackedStringArray("sensors") instance=ExtResource("6_lrfo7")]
+position = Vector2(598, 546)
+sensors = [NodePath("../Sensor")]
+
+[node name="Door2" parent="." unique_id=1378336208 node_paths=PackedStringArray("sensors") instance=ExtResource("6_lrfo7")]
+position = Vector2(1131, 541)
+sensors = [NodePath("../Sensor2")]
+
+[node name="Sensor" parent="." unique_id=894706350 instance=ExtResource("7_4nh4q")]
+position = Vector2(951, 549)
+
+[node name="Sensor2" parent="." unique_id=117625450 instance=ExtResource("7_4nh4q")]
+position = Vector2(745, 359)
+
+[node name="LaserBlock" parent="." unique_id=675301806 instance=ExtResource("8_ty0dc")]
+position = Vector2(291, 547)
+
+[node name="EnvBox3" parent="." unique_id=910841203 instance=ExtResource("4_lrfo7")]
+position = Vector2(925, 64)
+scale = Vector2(3.5199952, 1)
+
+[node name="EnvBox4" parent="." unique_id=1285813390 instance=ExtResource("4_lrfo7")]
+position = Vector2(1112.9999, 255)
+scale = Vector2(0.61, 3.64)
+
+[node name="EnvBox5" parent="." unique_id=614007552 instance=ExtResource("4_lrfo7")]
+position = Vector2(39.999878, 452)
+scale = Vector2(0.61, 3.64)

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://00axinnlpttg" path="res://GeneralStuff/world.tscn" id="1_fouft"]
 [ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="2_jabmo"]
 [ext_resource type="PackedScene" uid="uid://cnyxd4dwcfewg" path="res://GeneralStuff/Level/level_holder.tscn" id="3_jabmo"]
-[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://DebugStuff/TestScenes/LL3.tscn" id="4_idfi7"]
+[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://LazerPuzzle/Levels/LevelNodes/LL6.tscn" id="4_idfi7"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="5_bv4px"]
 
 [node name="LaserWorld" unique_id=1915655582 node_paths=PackedStringArray("spawnLevel") instance=ExtResource("1_fouft")]

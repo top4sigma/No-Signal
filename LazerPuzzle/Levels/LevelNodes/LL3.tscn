@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://hkycda5mc7gm"]
+
+[ext_resource type="Script" uid="uid://dotbfc3fxfgk6" path="res://LazerPuzzle/Levels/LaserLevel.gd" id="1_cj2gg"]
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="2_46hvc"]
+[ext_resource type="PackedScene" uid="uid://kmdcjg35plpg" path="res://LazerPuzzle/RepeaterPlacer/repeater_placer.tscn" id="3_aaeqq"]
+[ext_resource type="PackedScene" uid="uid://bbjrbeywki2wy" path="res://env_box.tscn" id="4_taf8g"]
+[ext_resource type="PackedScene" uid="uid://dfdify5elsk4h" path="res://Player/SpawnPoint.tscn" id="5_x0xsc"]
+
+[node name="LL3" type="Node2D" unique_id=1910349549 node_paths=PackedStringArray("playerSpawnPoint")]
+script = ExtResource("1_cj2gg")
+playerSpawnPoint = NodePath("PlayerSpawnPoint")
+
+[node name="IdkWtfIWasDoing" parent="." unique_id=710249352 instance=ExtResource("2_46hvc")]
+modulate = Color(0.66109896, 0.66109896, 0.6610989, 1)
+offset_right = 1152.0
+offset_bottom = 648.0
+pivot_offset = Vector2(1675, 228)
+metadata/_edit_use_anchors_ = true
+
+[node name="RepeaterPlacer" parent="." unique_id=723514083 instance=ExtResource("3_aaeqq")]
+maxRepeaters = 2
+
+[node name="EnvBox" parent="." unique_id=41432814 instance=ExtResource("4_taf8g")]
+position = Vector2(575.00006, 646.00006)
+scale = Vector2(9, 0.815)
+
+[node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("5_x0xsc")]
+position = Vector2(310, 437)
