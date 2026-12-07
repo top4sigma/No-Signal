@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://dqobclqg7l1sd"]
 
 [ext_resource type="PackedScene" uid="uid://1nfyibu4ycvb" path="res://DebugStuff/TestSceneLoader/TestSceneLoader.tscn" id="1_pyidc"]
+[ext_resource type="PackedScene" uid="uid://bk7mnbuuq17de" path="res://DebugStuff/TestScenes/TestLevel.tscn" id="2_tw3kd"]
+[ext_resource type="PackedScene" uid="uid://mm3ev2oqfpj3" path="res://DebugStuff/TestScenes/TestLaserLevel.tscn" id="3_gd4vy"]
+[ext_resource type="PackedScene" uid="uid://by2kjrrm7vk7f" path="res://DebugStuff/TestScenes/TestLaserLevel2.tscn" id="4_qw60f"]
+[ext_resource type="PackedScene" uid="uid://dxx8qmqpegmnd" path="res://DebugStuff/TestScenes/camer_atest.tscn" id="5_eji0w"]
+[ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="6_qwhpj"]
+[ext_resource type="PackedScene" uid="uid://b6ulj5clr2lji" path="res://DebugStuff/TestScenes/laser_world.tscn" id="7_qt76e"]
+[ext_resource type="PackedScene" uid="uid://b0vnwh4sackge" path="res://LazerPuzzle/Levels/DefaultLevel/DefaultLaserLevel.tscn" id="8_sq7yr"]
+[ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://DebugStuff/TestScenes/LL3.tscn" id="9_r3r3k"]
+[ext_resource type="PackedScene" uid="uid://dlbwgpmqwp6gq" path="res://Levels/Intro.tscn" id="10_blcw0"]
 
 [node name="Root" type="Node2D" unique_id=1155602987]
 
 [node name="TestSceneLoader" parent="." unique_id=1921066398 instance=ExtResource("1_pyidc")]
 rotation = 0.0026949444
+scenes = Array[PackedScene]([ExtResource("2_tw3kd"), ExtResource("3_gd4vy"), ExtResource("4_qw60f"), ExtResource("5_eji0w"), ExtResource("6_qwhpj"), ExtResource("7_qt76e"), ExtResource("8_sq7yr"), ExtResource("9_r3r3k"), ExtResource("10_blcw0")])
