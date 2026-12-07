@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dlbwgpmqwp6gq"]
+
+[ext_resource type="PackedScene" uid="uid://dwm5edr713qmb" path="res://Player/Player.tscn" id="2_kgeka"]
+[ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="4_rks4u"]
+[ext_resource type="PackedScene" uid="uid://dp5vqebs0bxyw" path="res://SoundStuff/audio_area.tscn" id="5_nh2cg"]
+[ext_resource type="AudioStream" uid="uid://dkbqrswsharpw" path="res://DebugStuff/DebugAssets/wind-sound-fx.mp3" id="6_ja504"]
+
+[node name="Intro" type="Node2D" unique_id=2085140543]
+
+[node name="CharacterController" parent="." unique_id=201973950 instance=ExtResource("2_kgeka")]
+position = Vector2(-2644, 365)
+
+[node name="CameraBoundingBox" parent="." unique_id=1268155747 instance=ExtResource("4_rks4u")]
+offset_left = -1591.0
+offset_top = -629.0
+offset_right = -791.0
+offset_bottom = 171.0
+scale = Vector2(2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CameraBoundingBox2" parent="." unique_id=1266426438 instance=ExtResource("4_rks4u")]
+offset_left = 572.0
+offset_top = -721.0
+offset_right = 1876.0
+offset_bottom = 214.0
+scale = Vector2(1.3974477, 0.8442347)
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioArea" parent="." unique_id=630369258 instance=ExtResource("5_nh2cg")]
+position = Vector2(2522, -867)
+scale = Vector2(500, 136.42)
+stream = ExtResource("6_ja504")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=502867136]

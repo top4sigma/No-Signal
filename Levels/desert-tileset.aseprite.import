@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://ctcbiwiuexxi8"
+path="res://.godot/imported/desert-tileset.aseprite-51d068b8084743c01920b16dd0ffc479.res"
+
+[deps]
+
+source_file="res://Levels/desert-tileset.aseprite"
+dest_files=["res://.godot/imported/desert-tileset.aseprite-51d068b8084743c01920b16dd0ffc479.res"]
+
+[params]
+
