@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dw6xjclku1s7t"]
+
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="1_3neeu"]
+[ext_resource type="Script" uid="uid://d1wtun5pdma35" path="res://LazerPuzzle/Blocks/Scripts/text_activatable.gd" id="1_u7ar4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("1_3neeu")
+font_size = 24
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.68235296)
+
+[node name="TextActivatable" type="Label" unique_id=1191942096]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_g4v7s")
+script = ExtResource("1_u7ar4")

@@ -1,21 +1,79 @@
 [gd_scene format=3 uid="uid://b6ulj5clr2lji"]
 
 [ext_resource type="PackedScene" uid="uid://00axinnlpttg" path="res://GeneralStuff/world.tscn" id="1_fouft"]
-[ext_resource type="PackedScene" uid="uid://fn5cm4ihqi74" path="res://DebugStuff/TestScenes/TestLaserLevel2WHolder.tscn" id="2_jabmo"]
 [ext_resource type="PackedScene" uid="uid://cnyxd4dwcfewg" path="res://GeneralStuff/Level/level_holder.tscn" id="3_jabmo"]
 [ext_resource type="PackedScene" uid="uid://rd3488uwwwks" path="res://LazerPuzzle/Levels/LevelNodes/LL6.tscn" id="4_idfi7"]
 [ext_resource type="PackedScene" uid="uid://djoslutj0vhgo" path="res://Player/Camera/camera_bounding_box.tscn" id="5_bv4px"]
+[ext_resource type="PackedScene" uid="uid://c536fo7w4xbje" path="res://LazerPuzzle/Levels/LevelNodes/LL1.tscn" id="6_7tkx0"]
+[ext_resource type="PackedScene" uid="uid://7l7wmvm8ym7i" path="res://LazerPuzzle/Levels/LevelNodes/LL2.tscn" id="7_8dypc"]
+[ext_resource type="PackedScene" uid="uid://hkycda5mc7gm" path="res://LazerPuzzle/Levels/LevelNodes/LL3.tscn" id="8_8dypc"]
+[ext_resource type="PackedScene" uid="uid://b4fq73ohqaher" path="res://LazerPuzzle/Levels/LevelNodes/LL4.tscn" id="8_la3ef"]
+[ext_resource type="PackedScene" uid="uid://b7s3qwhhg5aag" path="res://LazerPuzzle/Levels/LevelNodes/LL7.tscn" id="9_la3ef"]
+[ext_resource type="PackedScene" uid="uid://dptu7lxxlwdl0" path="res://LazerPuzzle/Levels/LevelNodes/LL8.tscn" id="9_xr11v"]
 
 [node name="LaserWorld" unique_id=1915655582 node_paths=PackedStringArray("spawnLevel") instance=ExtResource("1_fouft")]
-spawnLevel = NodePath("LevelHolder")
+spawnLevel = NodePath("LevelHolder2")
 
-[node name="LevelHolder" parent="." index="1" unique_id=340135677 instance=ExtResource("2_jabmo")]
+[node name="LevelHolder2" parent="." index="1" unique_id=766171305 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+level = ExtResource("6_7tkx0")
+boundBox = NodePath("CameraBoundingBox")
 
-[node name="LevelHolder3" parent="." index="2" unique_id=1909236359 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
-position = Vector2(1148, -343)
+[node name="CameraBoundingBox" parent="LevelHolder2" index="0" unique_id=375735475 instance=ExtResource("5_bv4px")]
+
+[node name="DefaultLaserLevel" parent="LevelHolder2" index="1" unique_id=831447293 instance=ExtResource("6_7tkx0")]
+
+[node name="LevelHolder5" parent="." index="2" unique_id=1127982828 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(1152, 0)
+level = ExtResource("8_8dypc")
+boundBox = NodePath("CameraBoundingBox")
+
+[node name="CameraBoundingBox" parent="LevelHolder5" index="0" unique_id=136333896 instance=ExtResource("5_bv4px")]
+
+[node name="LL3" parent="LevelHolder5" index="1" unique_id=1949221673 instance=ExtResource("8_8dypc")]
+
+[node name="LevelHolder6" parent="." index="3" unique_id=1548028875 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(2304, -64)
+level = ExtResource("8_la3ef")
+boundBox = NodePath("CameraBoundingBox")
+
+[node name="CameraBoundingBox" parent="LevelHolder6" index="0" unique_id=1472114702 instance=ExtResource("5_bv4px")]
+metadata/_edit_use_anchors_ = true
+
+[node name="DefaultLaserLevel" parent="LevelHolder6" index="1" unique_id=619277768 instance=ExtResource("7_8dypc")]
+
+[node name="LevelHolder4" parent="." index="4" unique_id=1658046109 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(3455, -64)
+level = ExtResource("7_8dypc")
+boundBox = NodePath("CameraBoundingBox")
+
+[node name="CameraBoundingBox" parent="LevelHolder4" index="0" unique_id=26196342 instance=ExtResource("5_bv4px")]
+metadata/_edit_use_anchors_ = true
+
+[node name="DefaultLaserLevel2" parent="LevelHolder4" index="1" unique_id=441050972 instance=ExtResource("8_la3ef")]
+
+[node name="LevelHolder7" parent="." index="5" unique_id=340135677 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(4607, -64)
+level = ExtResource("9_la3ef")
+boundBox = NodePath("CameraBoundingBox")
+
+[node name="CameraBoundingBox" parent="LevelHolder7" index="0" unique_id=2078392509 instance=ExtResource("5_bv4px")]
+
+[node name="DefaultLaserLevel" parent="LevelHolder7" index="1" unique_id=683244762 instance=ExtResource("9_la3ef")]
+
+[node name="LevelHolder8" parent="." index="6" unique_id=549676271 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(5759, -416)
+level = ExtResource("9_xr11v")
+boundBox = NodePath("CameraBoundingBox")
+
+[node name="CameraBoundingBox" parent="LevelHolder8" index="0" unique_id=1268155747 instance=ExtResource("5_bv4px")]
+
+[node name="DefaultLaserLevel" parent="LevelHolder8" index="1" unique_id=1910349549 instance=ExtResource("9_xr11v")]
+
+[node name="LevelHolder3" parent="." index="7" unique_id=1909236359 node_paths=PackedStringArray("boundBox") instance=ExtResource("3_jabmo")]
+position = Vector2(6911, -480)
 level = ExtResource("4_idfi7")
 boundBox = NodePath("CameraBoundingBox")
 
-[node name="CameraBoundingBox" parent="LevelHolder3" index="0" unique_id=1268155747 instance=ExtResource("5_bv4px")]
+[node name="CameraBoundingBox" parent="LevelHolder3" index="0" unique_id=721399961 instance=ExtResource("5_bv4px")]
 
-[node name="LL3" parent="LevelHolder3" index="1" unique_id=1910349549 instance=ExtResource("4_idfi7")]
+[node name="LL3" parent="LevelHolder3" index="1" unique_id=1659444522 instance=ExtResource("4_idfi7")]

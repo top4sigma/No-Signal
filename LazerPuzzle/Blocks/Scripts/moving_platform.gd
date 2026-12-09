@@ -15,6 +15,8 @@ var topPos = false
 
 @export_group("Other")
 @export var blocksLaserSprite:CompressedTexture2D        # set the default texture as the sprite that dosent block the laser
+@export var blocksMod:Color = Color.GRAY
+@export var defaultMod:Color = Color.WHITE
 
 signal move(moveVec:Vector2)
 
@@ -29,6 +31,9 @@ func _ready() -> void:
 	if blocksLaser:
 		if blocksLaserSprite:
 			textureRect.texture = blocksLaserSprite
+			textureRect.modulate = blocksMod
+	else:
+		textureRect.modulate = defaultMod
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

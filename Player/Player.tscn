@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://d28rmbhohgqji" path="res://Player/Camera/player_camera.tscn" id="4_ddoul"]
 [ext_resource type="AudioStream" uid="uid://nlxbu18j5gky" path="res://Player/Sounds/jump/boots_leather_jump_01_48kHz_16bit_0.48s_01_s32.wav" id="5_vlldt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_edg1g"]
-size = Vector2(24, 74)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l74rs"]
+height = 74.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2m5a4"]
 radius = 32.0
@@ -36,7 +36,7 @@ stoneWalkDir = "res://Player/Sounds/stone"
 jumpSound = ExtResource("5_vlldt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368424839]
-shape = SubResource("RectangleShape2D_edg1g")
+shape = SubResource("CapsuleShape2D_l74rs")
 
 [node name="GeneralArea" type="Area2D" parent="." unique_id=103272862]
 position = Vector2(0, 36)

@@ -5,7 +5,8 @@
 [node name="CameraBoundingBox" type="ColorRect" unique_id=1268155747]
 modulate = Color(1, 1, 1, 0.38431373)
 z_index = -1
+offset_top = 4.0
 offset_right = 1152.0
-offset_bottom = 648.0
+offset_bottom = 644.0
 mouse_filter = 1
 script = ExtResource("1_kry1c")

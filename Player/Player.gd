@@ -91,9 +91,6 @@ func load_stone_walk_sounds() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("DIE"):
-		respawn()
-
 	applyGravity(delta)
 	handleJumpLogic(delta)
 

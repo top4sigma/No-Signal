@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bw4nkbwsxqhdb"]
 
 [ext_resource type="Script" uid="uid://hwvx6kjybuu7" path="res://LazerPuzzle/Blocks/Scripts/moving_platform.gd" id="1_4iih3"]
-[ext_resource type="Texture2D" uid="uid://nxwv0j45t111" path="res://icon.svg" id="1_hqkip"]
+[ext_resource type="Texture2D" uid="uid://3footkp5ute8" path="res://Levels/desert-flat.png" id="2_4iih3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vdkv7"]
+size = Vector2(126, 46)
 
 [sub_resource type="Shader" id="Shader_4iih3"]
 code = "shader_type canvas_item;
@@ -98,17 +101,20 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/number_of_images = Vector2(1, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vdkv7"]
-size = Vector2(126, 46)
-
 [node name="MovingPlatform" type="Node2D" unique_id=1261715721 node_paths=PackedStringArray("textureRect")]
 script = ExtResource("1_4iih3")
+blocksMod = Color(0.09411765, 0.11372549, 0.105882354, 1)
+defaultMod = Color(0.43244898, 0.49280918, 0.4741524, 1)
 textureRect = NodePath("Platform/TextureRect")
 
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=973566341]
 sync_to_physics = false
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1055755473]
+shape = SubResource("RectangleShape2D_vdkv7")
+
 [node name="TextureRect" type="TextureRect" parent="Platform" unique_id=1400625127]
+modulate = Color(0.092172526, 0.1135769, 0.1070166, 1)
 material = SubResource("ShaderMaterial_1fvgn")
 anchors_preset = 8
 anchor_left = 0.5
@@ -121,8 +127,5 @@ offset_right = 64.0
 offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_hqkip")
+texture = ExtResource("2_4iih3")
 expand_mode = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1055755473]
-shape = SubResource("RectangleShape2D_vdkv7")

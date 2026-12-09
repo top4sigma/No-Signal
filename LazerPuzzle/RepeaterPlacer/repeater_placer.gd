@@ -79,6 +79,7 @@ func _process(delta: float) -> void:
 				break
 		if canPlaceRepeater and player.position.distance_to(get_global_mouse_position()) < placeRange and repeatersPlaced < maxRepeaters and isRepeaterGrounded() and bodiesColliding == 0:
 			startRepeaterPlacement()
+		updateEnterText()
 	
 	#Deleting functionality
 	if Input.is_action_just_pressed("RemoveRepeater"):
@@ -252,3 +253,9 @@ func groundCheckEntered(body: Node2D) -> void:
 func groundCheckExited(body: Node2D) -> void:
 	if not body is Player:
 		bodiesColliding -= 1
+
+func updateEnterText():
+	if repeaterTargets.size() > 0:
+		$TintRect/Label.visible = true
+	else:
+		$TintRect/Label.visible = false

@@ -53,7 +53,7 @@ func updateOutline():
 		if mouseOver:
 			if selected:
 				texture.material.set_shader_parameter("enabled",true)
-				texture.material.set_shader_parameter("color",Color.BLACK)
+				texture.material.set_shader_parameter("color",Color.BLUE)
 			else:
 				texture.material.set_shader_parameter("enabled",true)
 				texture.material.set_shader_parameter("color",Color.WHITE)
@@ -61,7 +61,7 @@ func updateOutline():
 		elif selected:
 			highlighted = false
 			texture.material.set_shader_parameter("enabled",true)
-			texture.material.set_shader_parameter("color",Color.GRAY)
+			texture.material.set_shader_parameter("color",Color.LIGHT_SKY_BLUE)
 		else:
 			highlighted = false
 			texture.material.set_shader_parameter("enabled",false)
