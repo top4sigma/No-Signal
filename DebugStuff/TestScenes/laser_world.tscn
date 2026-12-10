@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b7s3qwhhg5aag" path="res://LazerPuzzle/Levels/LevelNodes/LL7.tscn" id="9_la3ef"]
 [ext_resource type="PackedScene" uid="uid://dptu7lxxlwdl0" path="res://LazerPuzzle/Levels/LevelNodes/LL8.tscn" id="9_xr11v"]
 [ext_resource type="PackedScene" uid="uid://cj4m3r8lctxql" path="res://LazerPuzzle/Levels/LevelNodes/LL9.tscn" id="11_1h4kn"]
+[ext_resource type="PackedScene" uid="uid://1xwvtyceqea1" path="res://DebugStuff/temp_nav_part.tscn" id="13_f1235"]
 
 [node name="LaserWorld" unique_id=1915655582 node_paths=PackedStringArray("spawnLevel") instance=ExtResource("1_fouft")]
 spawnLevel = NodePath("LevelHolder2")
@@ -89,3 +90,9 @@ boundBox = NodePath("CameraBoundingBox")
 [node name="CameraBoundingBox" parent="LevelHolder3" index="0" unique_id=721399961 instance=ExtResource("5_bv4px")]
 
 [node name="LL3" parent="LevelHolder3" index="1" unique_id=1659444522 instance=ExtResource("4_idfi7")]
+
+[node name="TempNavPart" parent="." index="9" unique_id=451728642 instance=ExtResource("13_f1235")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(8191, -264)
+
+[connection signal="gameWon" from="TempNavPart" to="." method="worldComplete"]

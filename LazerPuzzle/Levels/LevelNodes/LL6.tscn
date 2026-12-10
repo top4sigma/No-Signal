@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="8_lqah2"]
 [ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="9_rs07l"]
 [ext_resource type="PackedScene" uid="uid://fsal715qnrcb" path="res://LazerPuzzle/Blocks/Nodes/tile_map.tscn" id="10_g33fn"]
-[ext_resource type="PackedScene" uid="uid://1xwvtyceqea1" path="res://DebugStuff/temp_nav_part.tscn" id="10_mbgiv"]
 [ext_resource type="PackedScene" uid="uid://8byn153mg4l4" path="res://DebugStuff/hint_button.tscn" id="11_mbgiv"]
 
 [sub_resource type="Gradient" id="Gradient_8bpap"]
@@ -80,10 +79,6 @@ layer_0/tile_data = PackedInt32Array(1179700, 0, 5, 1179701, 65536, 5, 1114164, 
 position = Vector2(131, 208)
 energy = 1.15
 texture = SubResource("GradientTexture2D_g33fn")
-
-[node name="TempNavPart" parent="." unique_id=451728642 instance=ExtResource("10_mbgiv")]
-modulate = Color(1, 1, 0, 1)
-position = Vector2(126, 216)
 
 [node name="HintButton" parent="." unique_id=557459436 instance=ExtResource("11_mbgiv")]
 position = Vector2(932, 0)

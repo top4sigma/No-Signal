@@ -121,7 +121,7 @@ pivot_offset = Vector2(1675, 228)
 metadata/_edit_use_anchors_ = true
 
 [node name="RepeaterPlacer" parent="." unique_id=723514083 instance=ExtResource("3_giukq")]
-maxRepeaters = 2
+maxRepeaters = 1
 
 [node name="PlayerSpawnPoint" parent="." unique_id=761695661 instance=ExtResource("4_mq3om")]
 position = Vector2(186, 551)
