@@ -2,7 +2,7 @@ extends Node2D
 
 @export var player:Player
 @export var spawnLevel:LevelHolder
-
+@export var winScreen:PackedScene
 var levels:Array[LevelHolder]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,3 +27,9 @@ func _process(delta: float) -> void:
 
 func respawnPlayer(position:Vector2):
 	player.position = position
+
+func worldComplete():
+	var newScreen = winScreen.instantiate()
+	for i in get_children():
+		i.queue_free()
+	add_child(newScreen)

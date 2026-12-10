@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://8byn153mg4l4"]
+
+[ext_resource type="Script" uid="uid://csjshwid3d76p" path="res://DebugStuff/hint_button.gd" id="1_ufjg5"]
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="2_u2iqm"]
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+default_font = ExtResource("2_u2iqm")
+default_font_size = 30
+
+[node name="HintButton" type="Node2D" unique_id=557459436]
+script = ExtResource("1_ufjg5")
+
+[node name="Button" type="Button" parent="." unique_id=2121651541]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_g4v7s")
+theme_override_constants/outline_size = 11
+text = "Hint 
+(Shows the final
+laser positions)"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://65sfm2cno7bg" path="res://LazerPuzzle/Blocks/Nodes/Sensor.tscn" id="7_4nh4q"]
 [ext_resource type="PackedScene" uid="uid://fsal715qnrcb" path="res://LazerPuzzle/Blocks/Nodes/tile_map.tscn" id="8_lrfo7"]
 [ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="8_ty0dc"]
+[ext_resource type="PackedScene" uid="uid://8byn153mg4l4" path="res://DebugStuff/hint_button.tscn" id="9_4nh4q"]
 
 [sub_resource type="Gradient" id="Gradient_lrfo7"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -61,3 +62,10 @@ layer_0/tile_data = PackedInt32Array(1245186, 131072, 0, 1245187, 196608, 0, 124
 position = Vector2(1152, 545)
 energy = 2.71
 texture = SubResource("GradientTexture2D_lrfo7")
+
+[node name="HintButton" parent="." unique_id=557459436 instance=ExtResource("9_4nh4q")]
+position = Vector2(481, 4)
+
+[node name="Line2D" type="Line2D" parent="HintButton" unique_id=592814004]
+points = PackedVector2Array(-161, 557, 422, 562, 268, 357, 422, 562, 474, 562)
+default_color = Color(1, 0.5254902, 0, 0.15686275)

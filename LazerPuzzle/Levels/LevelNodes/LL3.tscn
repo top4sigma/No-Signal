@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="8_4ti3j"]
 [ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="9_x0xsc"]
 [ext_resource type="Texture2D" uid="uid://07wl6heu0shv" path="res://LazerPuzzle/Blocks/Sprites/Repeater.png" id="10_588b4"]
+[ext_resource type="PackedScene" uid="uid://qnvl1ipcfrjv" path="res://GeneralStuff/EnterText/EnterText.tscn" id="11_4ti3j"]
+[ext_resource type="PackedScene" uid="uid://cwetnd7s2bgnt" path="res://LazerPuzzle/Blocks/Nodes/Repeater.tscn" id="12_0wuvr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_588b4"]
 font = ExtResource("9_x0xsc")
@@ -27,6 +29,12 @@ height = 200
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wuvr"]
+font = ExtResource("9_x0xsc")
+font_size = 39
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.68235296)
 
 [node name="LL3" type="Node2D" unique_id=1910349549 node_paths=PackedStringArray("playerSpawnPoint")]
 script = ExtResource("1_cj2gg")
@@ -86,3 +94,18 @@ label_settings = SubResource("LabelSettings_588b4")
 position = Vector2(1139, 495)
 energy = 2.71
 texture = SubResource("GradientTexture2D_4ti3j")
+
+[node name="Label2" parent="." unique_id=1278570966 instance=ExtResource("11_4ti3j")]
+custom_maximum_size = Vector2(600, 400)
+offset_left = 46.0
+offset_top = 63.0
+offset_right = 646.0
+offset_bottom = 216.0
+label_settings = SubResource("LabelSettings_0wuvr")
+paragraph_separator = "=="
+txt = Array[String](["As long as you are within range, you can click on a repeater again to delete it, try it with this one that is already here", "You can also press R to restart a level, but dont use it here unless you want the tutorial again", "Lastlly, targets dont just have to be sensors, you can set another reflector as a target", "-Summery-==1) delete a reflector by clicking on it again==2) R to restart==3) reflectors can be set as targets too"])
+
+[node name="Repeater3" parent="." unique_id=1122352595 instance=ExtResource("12_0wuvr")]
+position = Vector2(487, 555)
+
+[connection signal="repeaterDeleted" from="RepeaterPlacer" to="Label2" method="nextText"]

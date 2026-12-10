@@ -1,6 +1,11 @@
 extends Node2D
 class_name RepeaterPlacer
 
+signal repeaterPlaced
+signal repeaterPlacementStarted
+signal targetSet
+signal repeaterDeleted
+
 @export_group("Laser Puzzles")
 #How many repeaters the player has at the start
 @export var maxRepeaters:int = 0
@@ -88,6 +93,7 @@ func _process(delta: float) -> void:
 				if (i is Repeater and not i is Sensor) and i.mouseOver:
 					repeatersPlaced -= 1
 					i.delete()
+					repeaterDeleted.emit()
 					updateRepeaterCounter()
 	
 	if Input.is_action_just_pressed("FinalizeRepeaterPlacement") and placingRepeater:
@@ -107,6 +113,7 @@ func targetPressed(target:Node2D):
 		repeaterTargets.remove_at(repeaterTargets.find(target))
 		target.deselect()
 	else:
+		targetSet.emit()
 		repeaterTargets.append(target)
 		target.select()
 
@@ -132,6 +139,7 @@ func placeRepeater(targets:Array,pos:Vector2,ps:bool = false):
 	for i in level.get_children():
 		if i.is_in_group("LaserTarget"):
 			i.deselect()
+	repeaterPlaced.emit()
 func updateRepeaterSprite():
 	if not placingRepeater:
 		outlineNode.modulate.a = 0.8
@@ -222,6 +230,7 @@ func endRepeaterPlacement():
 		elif i is LaserActivatable:
 			i.freeze = false
 func startRepeaterPlacement():
+	repeaterPlacementStarted.emit()
 	for i in level.get_children():
 		if i is Repeater:
 			i.z_index = 6

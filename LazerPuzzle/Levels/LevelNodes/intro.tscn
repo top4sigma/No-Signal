@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cwh5jkxdtcs8c"]
+
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="1_8ebks"]
+[ext_resource type="Script" uid="uid://dbtijdniha34q" path="res://LazerPuzzle/Levels/LevelNodes/intro.gd" id="1_f1wfv"]
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="2_5yf0u"]
+[ext_resource type="PackedScene" uid="uid://b6ulj5clr2lji" path="res://DebugStuff/TestScenes/laser_world.tscn" id="2_tb06c"]
+[ext_resource type="PackedScene" uid="uid://qnvl1ipcfrjv" path="res://GeneralStuff/EnterText/EnterText.tscn" id="3_bm4jj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("2_5yf0u")
+font_size = 128
+outline_size = 66
+outline_color = Color(4.8109143e-07, 4.810915e-07, 4.8109143e-07, 1)
+
+[node name="Intro" type="Node2D" unique_id=647580105]
+script = ExtResource("1_f1wfv")
+newScene = ExtResource("2_tb06c")
+
+[node name="LaserAreaBG" parent="." unique_id=710249352 instance=ExtResource("1_8ebks")]
+modulate = Color(0.06563134, 0.06563133, 0.06563133, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1740852280]
+offset_left = 311.0
+offset_top = 43.0
+offset_right = 899.0
+offset_bottom = 178.0
+text = "No-Signal"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+
+[node name="Explaination" parent="." unique_id=1278570966 instance=ExtResource("3_bm4jj")]
+custom_maximum_size = Vector2(558.395, 400)
+offset_left = 318.0
+offset_top = 172.0
+offset_right = 876.0
+offset_bottom = 301.0
+txt = Array[String](["While returning to earth after a long expedition you have crashed on a seemingly empty planet.", "Almost everything was destroyed in the crash, but you are still getting a signal from your communications system", "Unfortunatly, it is in many peices, spread arround the planet.", "the closest part seems to be in the heart of an abandon city", "you will need to re-power some of its systems to get through and retrieve the first peice of your communications system"])
+showEnterAfterEnd = true
+
+[connection signal="finnished" from="Explaination" to="." method="_on_explaination_finnished"]

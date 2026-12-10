@@ -104,7 +104,7 @@ shader_parameter/number_of_images = Vector2(1, 1)
 [node name="MovingPlatform" type="Node2D" unique_id=1261715721 node_paths=PackedStringArray("textureRect")]
 script = ExtResource("1_4iih3")
 blocksMod = Color(0.09411765, 0.11372549, 0.105882354, 1)
-defaultMod = Color(0.43244898, 0.49280918, 0.4741524, 1)
+defaultMod = Color(0.27051255, 0.31760573, 0.30297813, 1)
 textureRect = NodePath("Platform/TextureRect")
 
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=973566341]

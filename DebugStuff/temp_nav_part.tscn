@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://1xwvtyceqea1"]
+
+[ext_resource type="Texture2D" uid="uid://dfg3w88r8hcic" path="res://LazerPuzzle/Blocks/Sprites/LazerInterior.png" id="1_2374g"]
+[ext_resource type="Script" uid="uid://co5qxl7c7lie7" path="res://DebugStuff/temp_nav_part.gd" id="1_imsqj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 25.317978
+
+[node name="TempNavPart" type="Node2D" unique_id=451728642]
+script = ExtResource("1_imsqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=981530891]
+rotation = 1.5707964
+texture = ExtResource("1_2374g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=182567951]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=455203260]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

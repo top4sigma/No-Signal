@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dtj5kp4ocqbl8"]
+
+[ext_resource type="Script" uid="uid://d06t56vll2w1j" path="res://LazerPuzzle/Blocks/Nodes/skip_button.gd" id="1_64v16"]
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="1_gnysl"]
+
+[sub_resource type="Theme" id="Theme_64v16"]
+default_font = ExtResource("1_gnysl")
+default_font_size = 32
+
+[node name="SkipButton" type="Button" unique_id=916767839]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_64v16")
+text = "Skip Level"
+script = ExtResource("1_64v16")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]

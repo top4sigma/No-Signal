@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bew8h7qwwxywl"]
+
+[ext_resource type="PackedScene" uid="uid://c2olqy062b6dg" path="res://LazerPuzzle/BGs/laser_area_bg.tscn" id="1_t3hqs"]
+[ext_resource type="FontFile" uid="uid://d18gavsyubofs" path="res://Fonts/ThaleahFat.ttf" id="2_auayj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vxngs"]
+font = ExtResource("2_auayj")
+font_size = 77
+outline_size = 23
+outline_color = Color(4.8109143e-07, 4.810915e-07, 4.8109143e-07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vpifi"]
+font = ExtResource("2_auayj")
+font_size = 111
+outline_size = 21
+outline_color = Color(4.8109143e-07, 4.810915e-07, 4.8109143e-07, 1)
+
+[node name="WinScreen" type="Node2D" unique_id=227189086]
+
+[node name="LaserAreaBG" parent="." unique_id=710249352 instance=ExtResource("1_t3hqs")]
+modulate = Color(0.06563134, 0.06563133, 0.06563133, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1249435350]
+offset_left = 52.0
+offset_top = 36.0
+offset_right = 1185.0
+offset_bottom = 1001.0
+text = "You Finnished and found a peice to your navigation system, now you are one step closer to getting home"
+label_settings = SubResource("LabelSettings_vxngs")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Title2" type="Label" parent="." unique_id=988025349]
+offset_left = -123.0
+offset_top = 426.0
+offset_right = 1283.0
+offset_bottom = 561.0
+text = "Thank you for playing!"
+label_settings = SubResource("LabelSettings_vpifi")
+horizontal_alignment = 1

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bw4nkbwsxqhdb" path="res://LazerPuzzle/Blocks/Nodes/moving_platform.tscn" id="8_1decg"]
 [ext_resource type="PackedScene" uid="uid://deqhoon1sy1c4" path="res://LazerPuzzle/Blocks/Nodes/laser_block.tscn" id="9_vgxf4"]
 [ext_resource type="PackedScene" uid="uid://kd2dfdg5148i" path="res://LazerPuzzle/Blocks/Nodes/Door.tscn" id="10_bxp8j"]
+[ext_resource type="PackedScene" uid="uid://8byn153mg4l4" path="res://DebugStuff/hint_button.tscn" id="11_i6feb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2o0wd"]
 texture = ExtResource("6_0lf2m")
@@ -128,10 +129,12 @@ position = Vector2(363, 571)
 position = Vector2(1046, 578)
 
 [node name="Door" parent="." unique_id=942876811 node_paths=PackedStringArray("sensors") instance=ExtResource("10_bxp8j")]
-position = Vector2(1068, 497)
+position = Vector2(1138, 497)
 sensors = [NodePath("../Sensor")]
 
-[node name="Door2" parent="." unique_id=1608183988 node_paths=PackedStringArray("sensors") instance=ExtResource("10_bxp8j")]
-position = Vector2(1136, 496)
-sensors = [NodePath("../Sensor2")]
-flipActivation = true
+[node name="HintButton" parent="." unique_id=557459436 instance=ExtResource("11_i6feb")]
+position = Vector2(43, 289)
+
+[node name="Line2D" type="Line2D" parent="HintButton" unique_id=1709504868]
+points = PackedVector2Array(345, 286, 975, 284, 906, -100, 65, -126)
+default_color = Color(1, 0.5254902, 0, 0.15686275)
